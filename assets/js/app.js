@@ -8,6 +8,18 @@ const FREE_PDFS = {
   4: {
     filename: "GM_Her_Split_3_Days.pdf",
     url: "downloads/GM_Her_Split_3_Days.pdf?v=20261103b"
+  },
+  5: {
+    filename: "GM_HER_3_Day_Split.pdf",
+    url: "downloads/GM_HER_3_Day_Split.pdf?v=20261126"
+  },
+  6: {
+    filename: "GM_HER_4_Day_Split.pdf",
+    url: "downloads/GM_HER_4_Day_Split.pdf?v=20261126"
+  },
+  7: {
+    filename: "GM_HER_5_Day_Lower_Upper.pdf",
+    url: "downloads/GM_HER_5_Day_Lower_Upper.pdf?v=20261126"
   }
 };
 
@@ -333,7 +345,10 @@ const PRODUCTS = [
   {id:1,title:"Pro Split — 5 Days",subtitle:"برنامج رجال — مستوى متقدم",category:"رجال",price:"9$",paid:true,cover:"assets/images/pro-split-5-days.webp",url:""},
   {id:2,title:"Pro Split — 4 Days",subtitle:"برنامج رجال — مستوى متوسط",category:"رجال",price:"7$",paid:true,cover:"assets/images/pro-split-4-days.webp",url:""},
   {id:3,title:"Arnold Split — 3 Days",subtitle:"برنامج رجال — مستوى مبتدئ",category:"رجال",price:"مجاني",paid:false,cover:"assets/images/arnold-split-3-days.webp",url:"#"},
-  {id:4,title:"HER SPLIT — 3 Days",subtitle:"برنامج سيدات — شد الجسم وتقوية العضلات",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/her-split-3-days.webp",url:"#"}
+  {id:4,title:"HER SPLIT — 3 Days",subtitle:"برنامج سيدات — شد الجسم وتقوية العضلات",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/her-split-3-days.webp",url:"#"},
+  {id:5,title:"GM HER — 3-Day Split",subtitle:"برنامج سيدات 3 أيام — تركيز على الأرداف",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-3-days.webp",url:"#"},
+  {id:6,title:"GM HER — 4-Day Split",subtitle:"برنامج سيدات 4 أيام — تركيز على الأرداف",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-4-days.webp",url:"#"},
+  {id:7,title:"GM HER — Lower/Upper 5 Days",subtitle:"برنامج سيدات 5 أيام — Lower/Upper",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-5-days.webp",url:"#"}
 ];
 
 function renderStore(filter="الكل"){
