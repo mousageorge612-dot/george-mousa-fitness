@@ -508,3 +508,28 @@ initDays();restoreDraft();showStep();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(el){if(el.closest('.hero')||el.closest('.form-step')||el.closest('[class*=modal]'))return;var r=el.getBoundingClientRect();if(r.top<innerHeight*.9)return;var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',Math.min(sib,4)*0.08+'s');el.classList.add('gm-rv');io.observe(el);});
 })();
+
+
+/* Store promo: all programs free until end of Monday 30/11/2026 (Damascus time, UTC+3) */
+const STORE_PROMO_END = new Date("2026-12-01T00:00:00+03:00");
+const PROMO_PDFS = {
+  1: { filename: "GM_Pro_Split_5_Days.pdf", url: "downloads/GM_Pro_Split_5_Days.pdf?v=20261127" },
+  2: { filename: "GM_Pro_Split_4_Days.pdf", url: "downloads/GM_Pro_Split_4_Days.pdf?v=20261127" }
+};
+function storePromoActive(){ return Date.now() < STORE_PROMO_END.getTime(); }
+(function(){
+  if(!storePromoActive()) return;
+  Object.assign(FREE_PDFS, PROMO_PDFS);
+  PRODUCTS.forEach(p => { if(PROMO_PDFS[p.id]) p.paid = false; });
+  const banner = document.getElementById("storePromo");
+  if(banner) banner.hidden = false;
+  document.querySelectorAll('.store-programs-grid .product-card').forEach(card => {
+    const btn = card.querySelector('button[onclick^="productAction("]');
+    if(!btn) return;
+    const id = Number(btn.getAttribute("onclick").match(/\d+/)[0]);
+    if(!PROMO_PDFS[id]) return;
+    const price = card.querySelector(".product-price");
+    if(price) price.innerHTML = '<s class="old-price">' + price.textContent + '</s> مجاني حتى الاثنين';
+    btn.textContent = "تحميل البرنامج مجاناً";
+  });
+})();
