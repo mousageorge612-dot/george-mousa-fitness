@@ -1505,3 +1505,5 @@ body::before{content:"";position:fixed;z-index:-1;top:0;bottom:0;left:0;width:mi
 .promo-banner span{font-size:13px;font-weight:700}
 .promo-badge{justify-self:center;background:#0a0a0a;color:#ffb800;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:900}
 .old-price{color:#8a8a8a;font-size:.7em;margin-inline-end:4px}
+.work-range{display:grid;gap:8px}.work-range .wr-l{font-size:13px;color:#bbb;font-weight:700;margin-top:4px}
+.field .hint{display:block;color:#8a8a8a;font-size:12px;margin-top:6px}

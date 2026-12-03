@@ -13,7 +13,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <meta content="تدريب أونلاين بخطة تدريب وتغذية مخصصة داخل تطبيق خاص بالمشتركين: فيديو شرح لكل تمرين، تسجيل الأوزان، متابعة التقدم، ودعم عبر واتساب." name="description"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261112d">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261112dx">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -680,7 +680,7 @@
 <div class="field"><label>العمل / الدراسة</label><input name="occupation"/></div>
 <div class="field"><label>طبيعة يومك</label><select name="work_nature"><option>مكتبي / حركة قليلة</option><option>حركة خفيفة</option><option>مجهود متوسط</option><option>مجهود عالي</option></select></div>
 </div>
-<div class="field"><label>ساعات العمل أو الدراسة</label><input name="work_hours" placeholder="مثال: 8 صباحاً إلى 4 عصراً"/></div>
+<div class="field"><label>ساعات العمل أو الدراسة</label><input name="work_hours" type="hidden"/><div class="work-range"><span class="wr-l">بيبلّش الساعة:</span><select name="work_from" data-work><option value="">اختر</option></select><span class="wr-l">وبيخلص الساعة:</span><select name="work_to" data-work><option value="">اختر</option></select></div><small class="hint">إذا ما عندك دوام ثابت اتركها فاضية.</small></div>
 <div class="grid grid-2">
 <div class="field"><label>وقت النهوض المعتاد *</label><input name="wake_time" required="" type="time"/></div>
 <div class="field"><label>وقت النوم المعتاد *</label><input name="sleep_time" required="" type="time"/></div>
@@ -722,6 +722,8 @@
 </div>
 
 
-<script src="assets/js/app.js?v=20261112d" defer></script>
+<script src="assets/js/timepick.js?v=20261203"></script>
+<script src="assets/js/workhours.js?v=20261203"></script>
+<script src="assets/js/app.js?v=20261203" defer></script>
 </body>
 </html>
