@@ -1,23 +1,6 @@
 const WHATSAPP = "963987461750";
 
-const FREE_PDFS = {
-  3: {
-    filename: "GM_Arnold_Split_3_Days.pdf",
-    url: "downloads/GM_Arnold_Split_3_Days.pdf?v=20261103b"
-  },
-  5: {
-    filename: "GM_HER_3_Day_Split.pdf",
-    url: "downloads/GM_HER_3_Day_Split.pdf?v=20261126"
-  },
-  6: {
-    filename: "GM_HER_4_Day_Split.pdf",
-    url: "downloads/GM_HER_4_Day_Split.pdf?v=20261126"
-  },
-  7: {
-    filename: "GM_HER_5_Day_Lower_Upper.pdf",
-    url: "downloads/GM_HER_5_Day_Lower_Upper.pdf?v=20261126"
-  }
-};
+const FREE_PDFS = {}; /* 2026-12-03: all store programs are paid 9$ (George) */
 
 function downloadFreePdf(id) {
   const file = FREE_PDFS[id];
@@ -339,11 +322,11 @@ document.addEventListener("change", saveDraft);
 
 const PRODUCTS = [
   {id:1,title:"Pro Split — 5 Days",subtitle:"برنامج رجال — مستوى متقدم",category:"رجال",price:"9$",paid:true,cover:"assets/images/pro-split-5-days.webp",url:""},
-  {id:2,title:"Pro Split — 4 Days",subtitle:"برنامج رجال — مستوى متوسط",category:"رجال",price:"7$",paid:true,cover:"assets/images/pro-split-4-days.webp",url:""},
-  {id:3,title:"Arnold Split — 3 Days",subtitle:"برنامج رجال — مستوى مبتدئ",category:"رجال",price:"مجاني",paid:false,cover:"assets/images/arnold-split-3-days.webp",url:"#"},
-  {id:5,title:"GM HER — 3-Day Split",subtitle:"برنامج سيدات 3 أيام — تركيز على الأرداف",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-3-days.webp",url:"#"},
-  {id:6,title:"GM HER — 4-Day Split",subtitle:"برنامج سيدات 4 أيام — تركيز على الأرداف",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-4-days.webp",url:"#"},
-  {id:7,title:"GM HER — Lower/Upper 5 Days",subtitle:"برنامج سيدات 5 أيام — Lower/Upper",category:"سيدات",price:"مجاني",paid:false,cover:"assets/images/gm-her-5-days.webp",url:"#"}
+  {id:2,title:"Pro Split — 4 Days",subtitle:"برنامج رجال — مستوى متوسط",category:"رجال",price:"9$",paid:true,cover:"assets/images/pro-split-4-days.webp",url:""},
+  {id:3,title:"Arnold Split — 3 Days",subtitle:"برنامج رجال — مستوى مبتدئ",category:"رجال",price:"9$",paid:true,cover:"assets/images/arnold-split-3-days.webp",url:"#"},
+  {id:5,title:"GM HER — 3-Day Split",subtitle:"برنامج سيدات 3 أيام — تركيز على الأرداف",category:"سيدات",price:"9$",paid:true,cover:"assets/images/gm-her-3-days.webp",url:"#"},
+  {id:6,title:"GM HER — 4-Day Split",subtitle:"برنامج سيدات 4 أيام — تركيز على الأرداف",category:"سيدات",price:"9$",paid:true,cover:"assets/images/gm-her-4-days.webp",url:"#"},
+  {id:7,title:"GM HER — Lower/Upper 5 Days",subtitle:"برنامج سيدات 5 أيام — Lower/Upper",category:"سيدات",price:"9$",paid:true,cover:"assets/images/gm-her-5-days.webp",url:"#"}
 ];
 
 function renderStore(filter="الكل"){
@@ -506,29 +489,4 @@ initDays();restoreDraft();showStep();
   var els=[].slice.call(document.querySelectorAll('main .section-head, main .card, main .package-video-banner, main .payment-note, main .faq-item, main details, main .coach-grid > *'));
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(el){if(el.closest('.hero')||el.closest('.form-step')||el.closest('[class*=modal]'))return;var r=el.getBoundingClientRect();if(r.top<innerHeight*.9)return;var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--d',Math.min(sib,4)*0.08+'s');el.classList.add('gm-rv');io.observe(el);});
-})();
-
-
-/* Store promo: all programs free until end of Monday 30/11/2026 (Damascus time, UTC+3) */
-const STORE_PROMO_END = new Date("2026-12-01T00:00:00+03:00");
-const PROMO_PDFS = {
-  1: { filename: "GM_Pro_Split_5_Days.pdf", url: "downloads/GM_Pro_Split_5_Days.pdf?v=20261127" },
-  2: { filename: "GM_Pro_Split_4_Days.pdf", url: "downloads/GM_Pro_Split_4_Days.pdf?v=20261127" }
-};
-function storePromoActive(){ return Date.now() < STORE_PROMO_END.getTime(); }
-(function(){
-  if(!storePromoActive()) return;
-  Object.assign(FREE_PDFS, PROMO_PDFS);
-  PRODUCTS.forEach(p => { if(PROMO_PDFS[p.id]) p.paid = false; });
-  const banner = document.getElementById("storePromo");
-  if(banner) banner.hidden = false;
-  document.querySelectorAll('.store-programs-grid .product-card').forEach(card => {
-    const btn = card.querySelector('button[onclick^="productAction("]');
-    if(!btn) return;
-    const id = Number(btn.getAttribute("onclick").match(/\d+/)[0]);
-    if(!PROMO_PDFS[id]) return;
-    const price = card.querySelector(".product-price");
-    if(price) price.innerHTML = '<s class="old-price">' + price.textContent + '</s> مجاني حتى الاثنين';
-    btn.textContent = "تحميل البرنامج مجاناً";
-  });
 })();
