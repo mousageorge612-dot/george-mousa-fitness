@@ -13,7 +13,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <meta content="تدريب أونلاين بخطة تدريب وتغذية مخصصة داخل تطبيق خاص بالمشتركين: فيديو شرح لكل تمرين، تسجيل الأوزان، متابعة التقدم، ودعم عبر واتساب." name="description"/>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261112d">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261112dx">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -21,14 +21,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="assets/images/coach-hero.webp">
+<link rel="preload" as="image" href="assets/images/coach-hero-2.webp?v=2">
 </head>
 <body>
 <header>
 <div class="container navbar">
 <a href="#top"><img alt="George Mousa Online Fitness Training" class="logo" src="assets/images/logo.png"/></a>
 <nav class="navlinks">
-<a href="#coach-app">تطبيق المشتركين</a><a href="#calculator">الحاسبة المجانية</a><a href="#app">التطبيق المجاني</a><a href="#packages">الباقات</a><a href="#private">برايفت APEX</a><a href="#results">النتائج</a>
+<a href="#coach-app">تطبيق المشتركين</a><a href="#calculator">الحاسبة المجانية</a><a href="#app">التطبيق المجاني</a><a href="#packages">الباقات</a><a href="#results">النتائج</a>
 <a href="#store">المتجر</a><a href="#about">عن الكوتش</a><a href="#faq">الأسئلة</a>
 </nav>
 <a class="btn whatsapp" href="https://wa.me/963987461750?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%AC%D9%88%D8%B1%D8%AC%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%8A." target="_blank">واتساب</a>
@@ -60,7 +60,7 @@
 <div class="hero-stage" aria-label="الكوتش جورج موسى وتطبيق GM Coach">
 <div class="hs-glow"></div>
 <div class="hs-ring"></div>
-<div class="hs-coach"><img alt="الكوتش جورج موسى" src="assets/images/coach-hero.webp" width="1000" height="1319" fetchpriority="high" decoding="async"/></div>
+<div class="hs-coach"><img alt="الكوتش جورج موسى" src="assets/images/coach-hero-2.webp?v=2" width="1000" height="1320" fetchpriority="high" decoding="async"/></div>
 <div class="hs-tag"><b>GEORGE MOUSA</b><span>Personal Trainer &amp; Sport Nutrition</span></div>
 <div class="hs-phone"><div class="hs-screen">
 <img alt="شاشة التمرين في التطبيق" src="assets/images/scr-train2.webp" class="on"/>
@@ -336,7 +336,7 @@
 </section>
 
 <!-- Private training at GYM APEX -->
-<section class="section" id="private">
+<section class="section" id="private" hidden style="display:none">
 <div class="container">
 <div class="section-head">
 <div><div class="eyebrow">PRIVATE TRAINING · GYM APEX</div><h2>تدريب برايفت معي في <bdi style="color:var(--gold)">GYM APEX</bdi> – السقيلبية</h2></div>
@@ -385,24 +385,15 @@
         <div class="eyebrow">GM STORE</div>
         <h2>البرامج والكتيبات</h2>
       </div>
-      <p>متجر للملفات المجانية والمدفوعة: برامج رجال، برامج سيدات، وملفات رقمية منظمة.</p>
+      <p>برامج تدريب جاهزة للرجال والسيدات، كل برنامج بـ <bdi>9$</bdi>.</p>
     </div>
 
-    <div class="promo-banner" id="storePromo" hidden>
-      <div class="promo-badge">🎁 عرض افتتاح GYM APEX</div>
-      <strong>كل برامج المتجر مجاناً لحد نهاية يوم الاثنين 30/11</strong>
-      <span>حمّل أي برنامج بكبسة وحدة، بدون دفع.</span>
-    </div>
-    <div class="grid store-intro-grid" style="margin-bottom:20px">
-      <div class="card store-banner-card">
-        <img alt="غلاف المتجر الرقمي" src="assets/images/store-cover.webp?v=3">
-      </div>
-
+    <div class="store-intro-grid" style="margin-bottom:20px">
       <div class="card">
         <h3>اختر البرنامج المناسب لك</h3>
-        <p>البرامج المجانية يمكنك تحميلها مباشرة، أما البرامج المدفوعة فيتم طلبها عبر واتساب لإتمام الدفع واستلام الملف.</p>
+        <p>كل برنامج سعره <bdi>9$</bdi>. اطلبه عبر واتساب، وبعد تأكيد الدفع بيوصلك الملف.</p>
         <div class="check-list">
-          <div class="check"><b>✓</b><span>تحميل مباشر للبرامج المجانية</span></div>
+          <div class="check"><b>✓</b><span>سعر موحّد <bdi>9$</bdi> لأي برنامج</span></div>
           <div class="check"><b>✓</b><span>استلام سريع للبرامج المدفوعة بعد تأكيد الدفع</span></div>
           <div class="check"><b>✓</b><span>متوفر وسائل دفع دولية وسورية</span></div>
         </div>
@@ -430,7 +421,7 @@
       <span class="tag">رجال</span>
       <h3>Pro Split — 4 Days</h3>
       <p>برنامج رجال — مستوى متوسط</p>
-      <div class="product-price">7$</div>
+      <div class="product-price">9$</div>
       <button class="btn full" onclick="productAction(2)">اطلب عبر واتساب</button>
     </div>
   </article>
@@ -442,8 +433,8 @@
       <span class="tag">رجال</span>
       <h3>Arnold Split — 3 Days</h3>
       <p>برنامج رجال — مستوى مبتدئ</p>
-      <div class="product-price">مجاني</div>
-      <button class="btn full" onclick="productAction(3)">تحميل البرنامج مجاناً</button>
+      <div class="product-price">9$</div>
+      <button class="btn full" onclick="productAction(3)">اطلب عبر واتساب</button>
     </div>
   </article>
       <article class="card product-card">
@@ -454,8 +445,8 @@
       <span class="tag">سيدات</span>
       <h3>GM HER — 3-Day Split</h3>
       <p>برنامج سيدات 3 أيام — تركيز على الأرداف</p>
-      <div class="product-price">مجاني</div>
-      <button class="btn full" onclick="productAction(5)">تحميل البرنامج مجاناً</button>
+      <div class="product-price">9$</div>
+      <button class="btn full" onclick="productAction(5)">اطلب عبر واتساب</button>
     </div>
   </article>
       <article class="card product-card">
@@ -466,8 +457,8 @@
       <span class="tag">سيدات</span>
       <h3>GM HER — 4-Day Split</h3>
       <p>برنامج سيدات 4 أيام — تركيز على الأرداف</p>
-      <div class="product-price">مجاني</div>
-      <button class="btn full" onclick="productAction(6)">تحميل البرنامج مجاناً</button>
+      <div class="product-price">9$</div>
+      <button class="btn full" onclick="productAction(6)">اطلب عبر واتساب</button>
     </div>
   </article>
       <article class="card product-card">
@@ -478,8 +469,8 @@
       <span class="tag">سيدات</span>
       <h3>GM HER — Lower/Upper 5 Days</h3>
       <p>برنامج سيدات 5 أيام — Lower/Upper</p>
-      <div class="product-price">مجاني</div>
-      <button class="btn full" onclick="productAction(7)">تحميل البرنامج مجاناً</button>
+      <div class="product-price">9$</div>
+      <button class="btn full" onclick="productAction(7)">اطلب عبر واتساب</button>
     </div>
   </article>
     </div>
@@ -492,7 +483,7 @@
 <img alt="صورة جورج موسى" src="assets/images/coach-george.webp"/>
 </div>
 <div class="photo-slot">
-<img alt="صورة تطور جسم جورج موسى" src="assets/images/coach-transformation.webp"/>
+<img alt="جورج موسى بالنادي" src="assets/images/coach-gym-2.webp?v=2"/>
 </div>
 <div class="photo-slot certificate-slot">
 <img alt="شهادة Personal Trainer &amp; Sport Nutrition" src="assets/images/certificate.webp"/>
@@ -680,7 +671,7 @@
 <div class="field"><label>العمل / الدراسة</label><input name="occupation"/></div>
 <div class="field"><label>طبيعة يومك</label><select name="work_nature"><option>مكتبي / حركة قليلة</option><option>حركة خفيفة</option><option>مجهود متوسط</option><option>مجهود عالي</option></select></div>
 </div>
-<div class="field"><label>ساعات العمل أو الدراسة</label><input name="work_hours" placeholder="مثال: 8 صباحاً إلى 4 عصراً"/></div>
+<div class="field"><label>ساعات العمل أو الدراسة</label><input name="work_hours" type="hidden"/><div class="work-range"><span class="wr-l">بيبلّش الساعة:</span><select name="work_from" data-work><option value="">اختر</option></select><span class="wr-l">وبيخلص الساعة:</span><select name="work_to" data-work><option value="">اختر</option></select></div><small class="hint">إذا ما عندك دوام ثابت اتركها فاضية.</small></div>
 <div class="grid grid-2">
 <div class="field"><label>وقت النهوض المعتاد *</label><input name="wake_time" required="" type="time"/></div>
 <div class="field"><label>وقت النوم المعتاد *</label><input name="sleep_time" required="" type="time"/></div>
@@ -722,6 +713,8 @@
 </div>
 
 
-<script src="assets/js/app.js?v=20261112d" defer></script>
+<script src="assets/js/timepick.js?v=20261203"></script>
+<script src="assets/js/workhours.js?v=20261203"></script>
+<script src="assets/js/app.js?v=20261203c" defer></script>
 </body>
 </html>
