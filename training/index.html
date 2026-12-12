@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<link rel="canonical" href="https://georgemousa.com/training/"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استمارة برنامج تدريب مخصص | George Mousa</title>
+<meta name="description" content="استمارة طلب برنامج تدريب مخصص من الكوتش جورج موسى، حسب مستواك وجسمك وأدواتك وأيامك.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="https://georgemousa.com/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://georgemousa.com/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffb800;--bg:#000;--card:#111;--line:#262626;--muted:#b8b8b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#fff;font-family:Cairo,"SF Pro Display",-apple-system,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 130px}
+header{text-align:center;margin-bottom:12px}
+header img{height:42px}
+.en{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.14em;font-size:.75rem;color:var(--gold);font-weight:700}
+h1{font-size:1.55rem;margin:6px 0 4px;font-weight:900}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:.95rem;margin:0}
+.progress{position:sticky;top:0;z-index:5;background:#000;padding:10px 0}
+.bar{height:6px;background:#1a1a1a;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+section h2{margin:0 0 4px;font-size:1.1rem;color:var(--gold)}
+.q{margin:14px 0}
+.q>label,.q>.t{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.85rem;font-weight:400}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+input[type=text],input[type=tel],input[type=number],input[type=time],select,textarea{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:10px 12px;font:inherit;min-height:46px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ffb800 50%),linear-gradient(135deg,#ffb800 50%,transparent 50%);background-position:16px 50%,22px 50%;background-size:6px 6px;background-repeat:no-repeat}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;background:#000;border:1px solid #333;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:.92rem}
+.opts input{accent-color:var(--gold)}
+.opts label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.bad{outline:2px solid #ff6b6b;border-radius:12px}
+.notice{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.35);border-radius:12px;padding:10px 12px;font-size:.88rem;color:#ffd979}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
+.send{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,#000 35%);padding:24px 16px 16px}
+.send button{display:block;width:100%;max-width:720px;margin:0 auto;background:var(--gold);color:#000;border:0;border-radius:14px;padding:14px;font:900 1.05rem Cairo,sans-serif;cursor:pointer}
+.err{color:#ff6b6b;font-size:.92rem;display:none;text-align:center;margin:0 auto 8px;max-width:720px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="https://georgemousa.com"><img src="https://georgemousa.com/assets/images/logo.png" alt="George Mousa"></a>
+<div class="en">CUSTOM TRAINING PLAN</div>
+<h1>استمارة <span>برنامج تدريب مخصص</span></h1>
+<p class="lead">برنامج تدريب بس، مصمم إلك حسب مستواك وجسمك وأدواتك وأيامك، بدون نظام غذائي وبدون متابعة. عبّي الأسئلة واضغط إرسال، وبتوصلني معلوماتك على واتساب.</p>
+</header>
+<div class="progress"><div class="bar"><i id="bar"></i></div></div>
+
+<form id="f" novalidate>
+<section>
+<h2>1. معلوماتك</h2>
+<div class="q"><label>الاسم الكامل *</label><input type="text" data-q="الاسم" data-req></div>
+<div class="row">
+<div class="q"><label>العمر *</label><input type="number" inputmode="numeric" min="12" max="90" data-q="العمر" data-req></div>
+<div class="q"><span class="t">الجنس *</span><div class="opts" data-q="الجنس" data-type="radio" data-req><label><input type="radio" name="gender" value="ذكر">ذكر</label><label><input type="radio" name="gender" value="أنثى">أنثى</label></div></div>
+</div>
+<div class="row">
+<div class="q"><label>الطول (سم) *</label><input type="number" inputmode="numeric" data-q="الطول (سم)" data-req></div>
+<div class="q"><label>الوزن (كغ) *</label><input type="number" inputmode="decimal" step=".1" data-q="الوزن (كغ)" data-req></div>
+</div>
+<div class="row">
+<div class="q"><label>المدينة / الدولة *</label><input type="text" data-q="المدينة / الدولة" data-req></div>
+<div class="q"><label>رقم واتساب *</label><input type="tel" dir="ltr" data-q="واتساب" data-req></div>
+</div>
+</section>
+
+<section>
+<h2>2. هدفك</h2>
+<div class="q"><span class="t">الهدف الرئيسي *</span><div class="opts" data-q="الهدف" data-type="radio" data-req><label><input type="radio" name="goal" value="خسارة دهون">خسارة دهون</label><label><input type="radio" name="goal" value="بناء عضل">بناء عضل</label><label><input type="radio" name="goal" value="شد وإعادة تشكيل الجسم">شد وإعادة تشكيل الجسم</label><label><input type="radio" name="goal" value="زيادة قوة">زيادة قوة</label><label><input type="radio" name="goal" value="لياقة وصحة عامة">لياقة وصحة عامة</label></div></div>
+<div class="q"><label>عضلات بدك تركّز عليها أكتر</label><input type="text" placeholder="مثال: صدر، أكتاف، أرداف، بطن..." data-q="عضلات للتركيز"></div>
+</section>
+
+<section>
+<h2>3. مستواك</h2>
+<div class="q"><span class="t">مستوى الخبرة *</span><div class="opts" data-q="مستوى الخبرة" data-type="radio" data-req><label><input type="radio" name="lvl" value="مبتدئ (أقل من 6 أشهر)">مبتدئ (أقل من 6 أشهر)</label><label><input type="radio" name="lvl" value="متوسط (6 أشهر - سنتين)">متوسط (6 أشهر - سنتين)</label><label><input type="radio" name="lvl" value="متقدم (أكتر من سنتين)">متقدم (أكتر من سنتين)</label></div></div>
+<div class="q"><span class="t">عم تتمرن هلق؟ *</span><div class="opts" data-q="عم يتمرن حالياً" data-type="radio" data-req><label><input type="radio" name="now" value="إي، بشكل منتظم">إي، بشكل منتظم</label><label><input type="radio" name="now" value="متقطع">متقطع</label><label><input type="radio" name="now" value="موقّف من فترة">موقّف من فترة</label><label><input type="radio" name="now" value="أول مرة">أول مرة</label></div></div>
+<div class="q"><label>شو كنت عم تتمرن قبل؟ <span class="hint">(نوع البرنامج أو تقسيمة الأيام)</span></label><input type="text" data-q="البرنامج السابق"></div>
+</section>
+
+<section>
+<h2>4. أيامك ووقتك</h2>
+<div class="q"><span class="t">كم يوم بتقدر تتمرن بالأسبوع؟ *</span><div class="opts" data-q="عدد أيام التدريب" data-type="radio" data-req><label><input type="radio" name="dc" value="2">2</label><label><input type="radio" name="dc" value="3">3</label><label><input type="radio" name="dc" value="4">4</label><label><input type="radio" name="dc" value="5">5</label><label><input type="radio" name="dc" value="6">6</label></div></div>
+<div class="q"><span class="t">أيام التدريب *</span><div class="opts" data-q="أيام التدريب" data-type="check" data-req><label><input type="checkbox" value="السبت">السبت</label><label><input type="checkbox" value="الأحد">الأحد</label><label><input type="checkbox" value="الاثنين">الاثنين</label><label><input type="checkbox" value="الثلاثاء">الثلاثاء</label><label><input type="checkbox" value="الأربعاء">الأربعاء</label><label><input type="checkbox" value="الخميس">الخميس</label><label><input type="checkbox" value="الجمعة">الجمعة</label></div></div>
+<div class="row">
+<div class="q"><label>مدة الحصة *</label><select data-q="مدة الحصة" data-req><option value="">اختر...</option><option>30 دقيقة</option><option>45 دقيقة</option><option>60 دقيقة</option><option>75 دقيقة</option><option>90 دقيقة</option></select></div>
+<div class="q"><label>بدك كارديو بالبرنامج؟</label><select data-q="كارديو"><option value="">اختر...</option><option>إي</option><option>لا</option><option>متل ما بتشوف</option></select></div>
+</div>
+</section>
+
+<section>
+<h2>5. مكان التدريب والأدوات</h2>
+<div class="q"><span class="t">وين بتتمرن؟ *</span><div class="opts" data-q="مكان التدريب" data-type="radio" data-req id="placeQ"><label><input type="radio" name="place" value="نادي">نادي</label><label><input type="radio" name="place" value="منزل">منزل</label><label><input type="radio" name="place" value="نادي + منزل">نادي + منزل</label></div></div>
+<div class="q" id="gymQ" hidden><span class="t">النادي تبعك</span><div class="opts" data-q="النادي" data-type="radio"><label><input type="radio" name="gym" value="نادي كامل الأجهزة">نادي كامل الأجهزة</label><label><input type="radio" name="gym" value="نادي صغير / أجهزة قليلة">نادي صغير / أجهزة قليلة</label><label><input type="radio" name="gym" value="ما بعرف">ما بعرف</label></div></div>
+<div class="q" id="homeQ" hidden><span class="t">الأدوات يلي عندك بالبيت</span><div class="opts" data-q="أدوات البيت" data-type="check"><label><input type="checkbox" value="دمبلز">دمبلز</label><label><input type="checkbox" value="بار وأوزان">بار وأوزان</label><label><input type="checkbox" value="باندات مقاومة">باندات مقاومة</label><label><input type="checkbox" value="بنش">بنش</label><label><input type="checkbox" value="عقلة">عقلة</label><label><input type="checkbox" value="ما عندي شي">ما عندي شي</label></div></div>
+<div class="q"><label>أجهزة أو تمارين ما بتقدر تعملها أو ما بتحبها</label><input type="text" data-q="تمارين ما بيقدر عليها"></div>
+</section>
+
+<section>
+<h2>6. صحتك</h2>
+<div class="q"><label>إصابات أو آلام <span class="hint">(ركبة، ظهر، ديسك، كتف، رقبة...)</span></label><textarea data-q="إصابات وآلام"></textarea></div>
+<div class="q"><label>أمراض أو حالات صحية <span class="hint">(ضغط، قلب، سكري، ربو...)</span></label><input type="text" data-q="حالات صحية"></div>
+<div class="notice">إذا عندك إصابة أو حالة صحية، احكيلي عنها بالتفصيل لاختار التمارين الآمنة إلك، وما بيغني هالشي عن رأي الطبيب.</div>
+<div class="q"><label>شي تاني بدك ياني أعرفه؟</label><textarea data-q="ملاحظات"></textarea></div>
+</section>
+</form>
+<p class="note">معلوماتك بتنحفظ على جهازك لحد ما تبعتها، فيك تكمّل بعدين.</p>
+</div>
+
+<div class="send">
+<div class="err" id="err">في أسئلة مطلوبة ما انعبّت، علّمتلك ياها بالأحمر.</div>
+<button type="button" id="sendBtn">إرسال على واتساب</button>
+</div>
+<script src="../assets/js/timepick.js?v=20261203"></script>
+<script>
+(function(){
+  var WA = "963987461750";
+  var KEY = "gm-training-form-v1";
+  var form = document.getElementById("f");
+  var bar = document.getElementById("bar");
+  var blocks = [].slice.call(form.querySelectorAll("[data-q]"));
+  var gymQ = document.getElementById("gymQ"), homeQ = document.getElementById("homeQ");
+
+  function valueOf(el){
+    var t = el.getAttribute("data-type");
+    if (t === "radio"){ var r = el.querySelector("input:checked"); return r ? r.value : ""; }
+    if (t === "check"){ return [].slice.call(el.querySelectorAll("input:checked")).map(function(i){return i.value;}).join("، "); }
+    return el.value.trim();
+  }
+  function place(){ return valueOf(document.getElementById("placeQ")); }
+  function isReq(b){ return b.hasAttribute("data-req"); }
+  function visible(b){ return !(homeQ.hidden && homeQ.contains(b)) && !(gymQ.hidden && gymQ.contains(b)); }
+  function sync(){
+    homeQ.hidden = place().indexOf("منزل") === -1;
+    gymQ.hidden = place().indexOf("نادي") === -1;
+    var req = blocks.filter(function(b){ return isReq(b) && visible(b); });
+    var done = req.filter(function(b){ return valueOf(b); }).length;
+    bar.style.width = (req.length ? Math.round(done / req.length * 100) : 0) + "%";
+  }
+  function save(){
+    try {
+      var data = blocks.map(function(b){
+        return b.getAttribute("data-type") ? [].slice.call(b.querySelectorAll("input")).map(function(x){return x.checked;}) : b.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!data) return;
+      blocks.forEach(function(b, i){
+        if (data[i] == null) return;
+        if (b.getAttribute("data-type")){ var ins = b.querySelectorAll("input"); data[i].forEach(function(c, j){ if (ins[j]) ins[j].checked = c; }); }
+        else b.value = data[i];
+      });
+    } catch(e){}
+  }
+  load(); sync();
+  form.addEventListener("input", function(e){ var b = e.target.closest("[data-q]"); if (b) b.classList.remove("bad"); if (!form.querySelector(".bad")) document.getElementById("err").style.display = "none"; sync(); save(); });
+  form.addEventListener("change", function(e){ var b = e.target.closest("[data-q]"); if (b) b.classList.remove("bad"); if (!form.querySelector(".bad")) document.getElementById("err").style.display = "none"; sync(); save(); });
+
+  document.getElementById("sendBtn").addEventListener("click", function(){
+    var missing = blocks.filter(function(b){ return isReq(b) && visible(b) && !valueOf(b); });
+    blocks.forEach(function(b){ b.classList.toggle("bad", missing.indexOf(b) !== -1); });
+    var err = document.getElementById("err");
+    if (missing.length){
+      err.style.display = "block";
+      missing[0].scrollIntoView({behavior: "smooth", block: "center"});
+      return;
+    }
+    err.style.display = "none";
+    var lines = ["🏋️ طلب برنامج تدريب مخصص فقط — George Mousa", ""];
+    form.querySelectorAll("section").forEach(function(sec){
+      var rows = [].slice.call(sec.querySelectorAll("[data-q]")).filter(function(b){ return visible(b) && valueOf(b); });
+      if (!rows.length) return;
+      lines.push("*" + sec.querySelector("h2").textContent + "*");
+      rows.forEach(function(b){ lines.push("▪️ " + b.getAttribute("data-q") + ": " + valueOf(b)); });
+      lines.push("");
+    });
+    window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+  });
+})();
+</script>
+</body>
+</html>
