@@ -470,12 +470,12 @@ initDays();restoreDraft();showStep();
   const JOIN = {
     /* APEX private section stays hidden on the homepage, but these direct links work (George 2026-12-17) */
     "apex-solo": ["برايفت GYM APEX — فردي", "60$ لمدة 6 أسابيع"],
-    "apex-duo": ["برايفت GYM APEX — ثنائي", "60$ لمدة 6 أسابيع مقسومة (30$ للشخص)"],
+    "apex-duo": ["برايفت GYM APEX — ثنائي", "80$ لمدة 6 أسابيع (40$ للشخص)"],
     "monthly": ["الباقة الشهرية", "49$"],
     "3months": ["باقة 3 أشهر", "99$"],
     "6months": ["باقة 6 أشهر", "149$"]
   };
-  const pick = JOIN[new URLSearchParams(location.search).get("join")];
+  const pick = JOIN[new URLSearchParams(location.search).get("join") || (location.hash.match(/join=([\w-]+)/) || [])[1]];
   if(!pick) return;
   const open = () => choosePackage(pick[0], pick[1]);
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", open);
