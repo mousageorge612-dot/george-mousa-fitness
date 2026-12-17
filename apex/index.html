@@ -57,32 +57,18 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
 <header>
 <img src="/assets/images/logo.png" alt="George Mousa">
 <div class="en">PRIVATE TRAINING · GYM APEX</div>
-<h1>استمارة <span>التدريب البرايفت</span></h1>
-<p class="lead">تدريب برايفت معي بنادي GYM APEX بالسقيلبية. عبّي الأسئلة واضغط إرسال، وبتوصلني معلوماتك على واتساب لنحدد أول جلسة.</p>
+<h1>استمارة اشتراك <span>برايفت</span></h1>
+<p class="lead">تدريب برايفت معي بنادي GYM APEX بالسقيلبية، <bdi>60$</bdi> لمدة 6 أسابيع. عبّي الأسئلة واضغط إرسال، وبتوصلني معلوماتك على واتساب لنحدد أول جلسة.</p>
 </header>
 <div class="progress"><div class="bar"><i id="bar"></i></div></div>
 
 <form id="f" novalidate>
-<section>
-<h2>نوع الاشتراك</h2>
-<div class="pkg" data-q="الاشتراك" data-type="radio" data-req id="pkgQ">
-<label><input type="radio" name="pkg" value="فردي — 60$ لمدة 6 أسابيع" checked><span>فردي</span><b>60$</b><small>لمدة 6 أسابيع</small></label>
-<label><input type="radio" name="pkg" value="ثنائي — 80$ لمدة 6 أسابيع (40$ للشخص)"><span>ثنائي مع صديق/ة</span><b>40$</b><small>للشخص · <bdi>80$</bdi> لمدة 6 أسابيع</small></label>
-</div>
-<p class="hint" style="margin:8px 0 0">بالثنائي: صديقان أو صديقتان بيتمرنوا مع بعض بنفس الوقت.</p>
-</section>
-
 <section>
 <h2>1. معلوماتك</h2>
 <div class="q"><label>الاسم الكامل *</label><input type="text" data-q="الاسم" data-req></div>
 <div class="row"><div class="q"><label>العمر *</label><input type="number" data-q="العمر" data-req inputmode="numeric"></div><div class="q"><span class="t">الجنس *</span><div class="opts" data-q="الجنس" data-type="radio" data-req><label><input type="radio" name="gender" value="ذكر">ذكر</label><label><input type="radio" name="gender" value="أنثى">أنثى</label></div></div></div>
 <div class="row"><div class="q"><label>الطول (سم) *</label><input type="number" data-q="الطول (سم)" data-req inputmode="numeric"></div><div class="q"><label>الوزن (كغ) *</label><input type="number" data-q="الوزن (كغ)" data-req inputmode="decimal" step=".1"></div></div>
 <div class="row"><div class="q"><label>المدينة *</label><input type="text" data-q="المدينة" data-req></div><div class="q"><label>رقم واتساب *</label><input type="tel" data-q="واتساب" data-req dir="ltr"></div></div>
-<div id="partnerBox">
-<p class="notice">معلومات الشريك/ة بالاشتراك الثنائي</p>
-<div class="row"><div class="q"><label>اسم الشريك/ة *</label><input type="text" data-q="اسم الشريك" data-req-duo></div><div class="q"><label>رقم واتساب الشريك/ة *</label><input type="tel" data-q="واتساب الشريك" dir="ltr" data-req-duo></div></div>
-<div class="row"><div class="q"><label>عمر الشريك/ة *</label><input type="number" data-q="عمر الشريك" inputmode="numeric" data-req-duo></div><div class="q"><label>هدف الشريك/ة</label><input type="text" data-q="هدف الشريك"></div></div>
-</div>
 </section>
 
 <section>
@@ -136,22 +122,19 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
 <script>
 (function(){
   var WA = "963987461750";
-  var KEY = "gm-apex-form-v1";
+  var KEY = "gm-apex-form-v2";
   var form = document.getElementById("f");
   var bar = document.getElementById("bar");
   var blocks = [].slice.call(form.querySelectorAll("[data-q]"));
-  var partner = document.getElementById("partnerBox");
   function valueOf(el){
     var t = el.getAttribute("data-type");
     if (t === "radio"){ var r = el.querySelector("input:checked"); return r ? r.value : ""; }
     if (t === "check"){ return [].slice.call(el.querySelectorAll("input:checked")).map(function(i){return i.value;}).join("، "); }
     return el.value.trim();
   }
-  function duo(){ return valueOf(document.getElementById("pkgQ")).indexOf("ثنائي") === 0; }
-  function isReq(b){ return b.hasAttribute("data-req") || (b.hasAttribute("data-req-duo") && duo()); }
-  function visible(b){ return !(partner.hidden && partner.contains(b)); }
+  function isReq(b){ return b.hasAttribute("data-req"); }
+  function visible(b){ return true; }
   function sync(){
-    partner.hidden = !duo();
     var req = blocks.filter(function(b){ return isReq(b) && visible(b); });
     var done = req.filter(function(b){ return valueOf(b); }).length;
     bar.style.width = (req.length ? Math.round(done / req.length * 100) : 0) + "%";
@@ -159,7 +142,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
   function save(){
     try {
       var data = blocks.map(function(b){ return b.getAttribute("data-type") ? [].slice.call(b.querySelectorAll("input")).map(function(x){return x.checked;}) : b.value; });
-      data[0] = null; /* package comes from the link */
       localStorage.setItem(KEY, JSON.stringify(data));
     } catch(e){}
   }
@@ -168,7 +150,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
       var data = JSON.parse(localStorage.getItem(KEY) || "null");
       if (!data) return;
       blocks.forEach(function(b, i){
-        if (i === 0 || data[i] == null) return;
+        if (data[i] == null) return;
         if (b.getAttribute("data-type")){ var ins = b.querySelectorAll("input"); data[i].forEach(function(c, j){ if (ins[j]) ins[j].checked = c; }); }
         else b.value = data[i];
       });
@@ -184,7 +166,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-col
     var err = document.getElementById("err");
     if (missing.length){ err.style.display = "block"; missing[0].scrollIntoView({behavior: "smooth", block: "center"}); return; }
     err.style.display = "none";
-    var lines = ["طلب اشتراك تدريب برايفت — GYM APEX السقيلبية", ""];
+    var lines = ["طلب اشتراك تدريب برايفت — GYM APEX السقيلبية", "▪️ الاشتراك: فردي — 60$ لمدة 6 أسابيع", ""];
     form.querySelectorAll("section").forEach(function(sec){
       var rows = [].slice.call(sec.querySelectorAll("[data-q]")).filter(function(b){ return visible(b) && valueOf(b); });
       if (!rows.length) return;
