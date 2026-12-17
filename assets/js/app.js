@@ -468,7 +468,9 @@ initDays();restoreDraft();showStep();
 // Direct form links: /?join=apex-solo | apex-duo | monthly | 3months | 6months
 (function(){
   const JOIN = {
-    /* APEX private hidden from the site (George 2026-12-03): apex-solo / apex-duo links no longer open the form */
+    /* APEX private section stays hidden on the homepage, but these direct links work (George 2026-12-17) */
+    "apex-solo": ["برايفت GYM APEX — فردي", "60$ لمدة 6 أسابيع"],
+    "apex-duo": ["برايفت GYM APEX — ثنائي", "60$ لمدة 6 أسابيع مقسومة (30$ للشخص)"],
     "monthly": ["الباقة الشهرية", "49$"],
     "3months": ["باقة 3 أشهر", "99$"],
     "6months": ["باقة 6 أشهر", "149$"]
