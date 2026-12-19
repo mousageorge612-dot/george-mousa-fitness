@@ -60,6 +60,7 @@ section .sub{color:var(--muted);font-size:.86rem;margin:0 0 6px}
 <div class="en">FOOTBALL PERFORMANCE</div>
 <h1>استمارة <span>لاعبي كرة القدم</span></h1>
 <p class="lead">برنامج جيم وتغذية مبني على مركزك بالملعب، موسمك، ومواعيد تمارين فريقك. عبّي الأسئلة، وبالآخر اضغط إرسال، وبتوصلني كل معلوماتك على واتساب.</p>
+<p class="notice" style="margin-top:12px;text-align:center"><b>الباقة: <span dir="ltr">49$</span> شهرياً</b><br>برنامج تدريب + نظام غذائي + متابعة، كله داخل تطبيق GM Coach على موبايلك.</p>
 </header>
 <div class="progress"><div class="bar"><i id="bar"></i></div></div>
 
@@ -175,8 +176,8 @@ section .sub{color:var(--muted);font-size:.86rem;margin:0 0 6px}
 </section>
 
 <section>
-<h2>9. الخدمة يلي بدك ياها</h2>
-<div class="q"><span class="t">شو بدك بالضبط؟ *</span><div class="opts" data-q="الخدمة المطلوبة" data-type="radio" data-req><label><input type="radio" name="svc" value="برنامج تدريب + نظام غذائي">برنامج تدريب + نظام غذائي</label><label><input type="radio" name="svc" value="برنامج تدريب جيم فقط">برنامج تدريب جيم فقط</label><label><input type="radio" name="svc" value="نظام غذائي فقط">نظام غذائي فقط</label></div></div>
+<h2>9. الباقة</h2>
+<div class="notice"><b><span dir="ltr">49$</span> شهرياً</b>: برنامج تدريب جيم + نظام غذائي + متابعة، وكلو بيوصلك على تطبيق GM Coach.</div>
 <div class="q"><label>شي تاني بدك ياني أعرفه؟</label><textarea data-q="ملاحظات"></textarea></div>
 </section>
 </form>
@@ -266,7 +267,7 @@ section .sub{color:var(--muted);font-size:.86rem;margin:0 0 6px}
       return;
     }
     err.style.display = "none";
-    var lines = ["⚽ طلب اشتراك — برنامج لاعبي كرة القدم | George Mousa", ""];
+    var lines = ["⚽ طلب اشتراك — برنامج لاعبي كرة القدم | George Mousa", "الباقة: 49$ شهرياً (تدريب + تغذية + متابعة على تطبيق GM Coach)", ""];
     form.querySelectorAll("section").forEach(function(sec){
       var rows = [].slice.call(sec.querySelectorAll("[data-q]")).filter(function(b){ return visible(b) && valueOf(b); });
       if (!rows.length) return;
