@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<link rel="canonical" href="https://georgemousa.com/football/"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>استمارة لاعبي كرة القدم | George Mousa</title>
+<meta name="description" content="استمارة الاشتراك ببرنامج رفع أداء لاعبي كرة القدم مع الكوتش جورج موسى: تدريب جيم وتغذية رياضية حسب مركزك وموسمك.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="https://georgemousa.com/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://georgemousa.com/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffb800;--bg:#000;--card:#111;--line:#262626;--muted:#b8b8b8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#fff;font-family:Cairo,"SF Pro Display",-apple-system,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 130px}
+header{text-align:center;margin-bottom:12px}
+header img{height:42px}
+.en{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.14em;font-size:.75rem;color:var(--gold);font-weight:700}
+h1{font-size:1.55rem;margin:6px 0 4px;font-weight:900}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:.95rem;margin:0}
+.progress{position:sticky;top:0;z-index:5;background:#000;padding:10px 0}
+.bar{height:6px;background:#1a1a1a;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+section h2{margin:0 0 4px;font-size:1.1rem;color:var(--gold)}
+.q{margin:14px 0}
+.q>label,.q>.t{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.85rem;font-weight:400}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+input[type=text],input[type=tel],input[type=number],input[type=time],select,textarea{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:10px 12px;font:inherit;min-height:46px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ffb800 50%),linear-gradient(135deg,#ffb800 50%,transparent 50%);background-position:16px 50%,22px 50%;background-size:6px 6px;background-repeat:no-repeat}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;background:#000;border:1px solid #333;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:.92rem}
+.opts input{accent-color:var(--gold)}
+.opts label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.bad{outline:2px solid #ff6b6b;border-radius:12px}
+.notice{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.35);border-radius:12px;padding:10px 12px;font-size:.88rem;color:#ffd979}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
+.send{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,#000 35%);padding:24px 16px 16px}
+.send button{display:block;width:100%;max-width:720px;margin:0 auto;background:var(--gold);color:#000;border:0;border-radius:14px;padding:14px;font:900 1.05rem Cairo,sans-serif;cursor:pointer}
+.err{color:#ff6b6b;font-size:.92rem;display:none;text-align:center;margin:0 auto 8px;max-width:720px}
+[hidden]{display:none!important}
+section .sub{color:var(--muted);font-size:.86rem;margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="https://georgemousa.com"><img src="https://georgemousa.com/assets/images/logo.png" alt="George Mousa"></a>
+<div class="en">FOOTBALL PERFORMANCE</div>
+<h1>استمارة <span>لاعبي كرة القدم</span></h1>
+<p class="lead">برنامج جيم وتغذية مبني على مركزك بالملعب، موسمك، ومواعيد تمارين فريقك. عبّي الأسئلة، وبالآخر اضغط إرسال، وبتوصلني كل معلوماتك على واتساب.</p>
+</header>
+<div class="progress"><div class="bar"><i id="bar"></i></div></div>
+
+<form id="f" novalidate>
+<section>
+<h2>1. معلوماتك</h2>
+<div class="q"><label>الاسم الكامل *</label><input type="text" data-q="الاسم" data-req></div>
+<div class="row">
+<div class="q"><label>العمر *</label><input type="number" inputmode="numeric" min="10" max="60" id="age" data-q="العمر" data-req></div>
+<div class="q"><span class="t">الجنس *</span><div class="opts" data-q="الجنس" data-type="radio" data-req><label><input type="radio" name="gender" value="ذكر">ذكر</label><label><input type="radio" name="gender" value="أنثى">أنثى</label></div></div>
+</div>
+<div class="row">
+<div class="q"><label>الطول (سم) *</label><input type="number" inputmode="numeric" data-q="الطول (سم)" data-req></div>
+<div class="q"><label>الوزن (كغ) *</label><input type="number" inputmode="decimal" step=".1" data-q="الوزن (كغ)" data-req></div>
+</div>
+<div class="row">
+<div class="q"><label>المدينة / الدولة *</label><input type="text" data-q="المدينة / الدولة" data-req></div>
+<div class="q"><label>رقم واتساب *</label><input type="tel" dir="ltr" data-q="واتساب" data-req></div>
+</div>
+<div class="q" id="guardianQ" hidden><label>رقم ولي الأمر * <span class="hint">(لأنك تحت 18 سنة)</span></label><input type="tel" dir="ltr" data-q="رقم ولي الأمر" data-req-minor></div>
+</section>
+
+<section>
+<h2>2. ملفك الكروي</h2>
+<div class="q"><span class="t">مركزك بالملعب *</span><div class="opts" data-q="المركز" data-type="radio" data-req><label><input type="radio" name="pos" value="حارس مرمى">حارس مرمى</label><label><input type="radio" name="pos" value="قلب دفاع">قلب دفاع</label><label><input type="radio" name="pos" value="ظهير">ظهير</label><label><input type="radio" name="pos" value="وسط دفاعي">وسط دفاعي</label><label><input type="radio" name="pos" value="وسط">وسط</label><label><input type="radio" name="pos" value="وسط هجومي">وسط هجومي</label><label><input type="radio" name="pos" value="جناح">جناح</label><label><input type="radio" name="pos" value="مهاجم">مهاجم</label></div></div>
+<div class="row">
+<div class="q"><span class="t">القدم المفضلة *</span><div class="opts" data-q="القدم المفضلة" data-type="radio" data-req><label><input type="radio" name="foot" value="يمين">يمين</label><label><input type="radio" name="foot" value="يسار">يسار</label><label><input type="radio" name="foot" value="الاثنتين">الاثنتين</label></div></div>
+<div class="q"><label>كم سنة صرلك عم تلعب؟ *</label><input type="number" inputmode="numeric" data-q="سنوات اللعب" data-req></div>
+</div>
+<div class="q"><span class="t">مستواك *</span><div class="opts" data-q="المستوى" data-type="radio" data-req><label><input type="radio" name="lvl" value="هاوي / مع الأصحاب">هاوي / مع الأصحاب</label><label><input type="radio" name="lvl" value="أكاديمية / فئات عمرية">أكاديمية / فئات عمرية</label><label><input type="radio" name="lvl" value="نادي درجة ثانية أو ثالثة">نادي درجة ثانية أو ثالثة</label><label><input type="radio" name="lvl" value="نادي درجة أولى">نادي درجة أولى</label><label><input type="radio" name="lvl" value="محترف">محترف</label></div></div>
+<div class="q"><label>اسم الفريق / النادي <span class="hint">(إن وجد)</span></label><input type="text" data-q="الفريق / النادي"></div>
+<div class="q"><span class="t">وين صاير بالموسم حالياً؟ *</span><div class="opts" data-q="مرحلة الموسم" data-type="radio" data-req><label><input type="radio" name="season" value="فترة تحضيرية (قبل الموسم)">فترة تحضيرية (قبل الموسم)</label><label><input type="radio" name="season" value="خلال الموسم (فيه مباريات)">خلال الموسم (فيه مباريات)</label><label><input type="radio" name="season" value="بعد الموسم / استراحة">بعد الموسم / استراحة</label><label><input type="radio" name="season" value="ما عندي موسم رسمي">ما عندي موسم رسمي</label></div></div>
+<div class="q"><label>إمتى بيبلش الموسم أو أقرب بطولة/مباراة مهمة؟</label><input type="text" placeholder="مثال: بعد شهرين / 15 شباط" data-q="أقرب موسم أو بطولة"></div>
+</section>
+
+<section>
+<h2>3. تمارين الفريق والمباريات</h2>
+<p class="sub">هون منعرف حِمل الكرة عليك حتى ما نضارب فيه بتمارين الجيم.</p>
+<div class="q"><span class="t">كم تمرين فريق بالأسبوع؟ *</span><div class="opts" data-q="عدد تمارين الفريق" data-type="radio" data-req id="teamCount"><label><input type="radio" name="tc" value="0">0</label><label><input type="radio" name="tc" value="1">1</label><label><input type="radio" name="tc" value="2">2</label><label><input type="radio" name="tc" value="3">3</label><label><input type="radio" name="tc" value="4">4</label><label><input type="radio" name="tc" value="5">5</label><label><input type="radio" name="tc" value="6">6</label></div></div>
+<div id="teamDetails">
+<div class="q"><span class="t">أيام تمرين الفريق *</span><div class="opts" data-q="أيام تمرين الفريق" data-type="check" data-req-team><label><input type="checkbox" name="td" value="السبت">السبت</label><label><input type="checkbox" name="td" value="الأحد">الأحد</label><label><input type="checkbox" name="td" value="الاثنين">الاثنين</label><label><input type="checkbox" name="td" value="الثلاثاء">الثلاثاء</label><label><input type="checkbox" name="td" value="الأربعاء">الأربعاء</label><label><input type="checkbox" name="td" value="الخميس">الخميس</label><label><input type="checkbox" name="td" value="الجمعة">الجمعة</label></div></div>
+<div class="row">
+<div class="q"><label>وقت تمرين الفريق *</label><input type="time" data-q="وقت تمرين الفريق" data-req-team></div>
+<div class="q"><label>مدة تمرين الفريق</label><select data-q="مدة تمرين الفريق"><option value="">اختر...</option><option>أقل من ساعة</option><option>ساعة</option><option>ساعة ونص</option><option>ساعتين أو أكثر</option></select></div>
+</div>
+</div>
+<div class="row">
+<div class="q"><label>كم مباراة بالأسبوع عادةً؟</label><select data-q="عدد المباريات بالأسبوع"><option value="">اختر...</option><option>ما في مباريات حالياً</option><option>مباراة كل أسبوعين</option><option>مباراة بالأسبوع</option><option>مباراتين أو أكثر</option></select></div>
+<div class="q"><label>يوم المباراة عادةً</label><select data-q="يوم المباراة"><option value="">اختر...</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>بيتغير</option></select></div>
+</div>
+<div class="q"><label>كم دقيقة بتلعب بالمباراة بالمعدل؟</label><select data-q="دقائق اللعب"><option value="">اختر...</option><option>أساسي 90 دقيقة</option><option>أغلب المباراة (60-80)</option><option>بديل (أقل من 45)</option><option>بيتغير</option></select></div>
+</section>
+
+<section>
+<h2>4. أهدافك كلاعب</h2>
+<div class="q"><span class="t">شو بدك تحسّن؟ * <span class="hint">(اختار كل يلي بيهمك)</span></span><div class="opts" data-q="الأهداف" data-type="check" data-req><label><input type="checkbox" name="goals" value="السرعة والانطلاقة">السرعة والانطلاقة</label><label><input type="checkbox" name="goals" value="القوة الانفجارية">القوة الانفجارية</label><label><input type="checkbox" name="goals" value="التحمل واللياقة (ستامينا)">التحمل واللياقة (ستامينا)</label><label><input type="checkbox" name="goals" value="الرشاقة وتغيير الاتجاه">الرشاقة وتغيير الاتجاه</label><label><input type="checkbox" name="goals" value="القفز وضربات الرأس">القفز وضربات الرأس</label><label><input type="checkbox" name="goals" value="قوة التسديد">قوة التسديد</label><label><input type="checkbox" name="goals" value="القوة بالالتحامات">القوة بالالتحامات</label><label><input type="checkbox" name="goals" value="زيادة كتلة عضلية">زيادة كتلة عضلية</label><label><input type="checkbox" name="goals" value="خسارة دهون">خسارة دهون</label><label><input type="checkbox" name="goals" value="الوقاية من الإصابات">الوقاية من الإصابات</label><label><input type="checkbox" name="goals" value="الرجوع بعد إصابة">الرجوع بعد إصابة</label></div></div>
+<div class="q"><label>إذا بدك تختار شي واحد بس، شو أهم هدف؟ *</label><input type="text" data-q="الهدف الأهم" data-req></div>
+<div class="q"><label>شو أضعف نقطة بدنية عندك بالملعب؟</label><input type="text" placeholder="مثال: بتعب بالشوط التاني، بخسر الالتحامات، بطيء بأول خطوتين..." data-q="أضعف نقطة"></div>
+<div class="row">
+<div class="q"><label>الوزن المستهدف <span class="hint">(إن وجد)</span></label><input type="text" data-q="الوزن المستهدف"></div>
+<div class="q"><span class="t">مدرّبك بالفريق موافق على تمارين الجيم؟</span><div class="opts" data-q="موافقة مدرب الفريق" data-type="radio"><label><input type="radio" name="coachok" value="نعم">نعم</label><label><input type="radio" name="coachok" value="ما سألته">ما سألته</label><label><input type="radio" name="coachok" value="لا">لا</label></div></div>
+</div>
+</section>
+
+<section>
+<h2>5. الجيم</h2>
+<div class="q"><span class="t">خبرتك بالجيم *</span><div class="opts" data-q="خبرة الجيم" data-type="radio" data-req><label><input type="radio" name="gx" value="ما تمرنت قبل">ما تمرنت قبل</label><label><input type="radio" name="gx" value="أقل من 6 أشهر">أقل من 6 أشهر</label><label><input type="radio" name="gx" value="6 أشهر لسنة">6 أشهر لسنة</label><label><input type="radio" name="gx" value="1-3 سنين">1-3 سنين</label><label><input type="radio" name="gx" value="أكثر من 3 سنين">أكثر من 3 سنين</label></div></div>
+<div class="q"><label>شو عم تعمل بالجيم حالياً؟</label><textarea placeholder="اكتب برنامجك الحالي باختصار، أو اتركها فاضية إذا ما عم تتمرن" data-q="برنامج الجيم الحالي"></textarea></div>
+<div class="q"><span class="t">كم يوم فيك تجي عالجيم بالأسبوع؟ *</span><div class="opts" data-q="أيام الجيم المتاحة" data-type="radio" data-req><label><input type="radio" name="gc" value="1">1</label><label><input type="radio" name="gc" value="2">2</label><label><input type="radio" name="gc" value="3">3</label><label><input type="radio" name="gc" value="4">4</label><label><input type="radio" name="gc" value="5">5</label></div></div>
+<div class="q"><span class="t">أيام الجيم المتاحة *</span><div class="opts" data-q="أيام الجيم" data-type="check" data-req><label><input type="checkbox" name="gd" value="السبت">السبت</label><label><input type="checkbox" name="gd" value="الأحد">الأحد</label><label><input type="checkbox" name="gd" value="الاثنين">الاثنين</label><label><input type="checkbox" name="gd" value="الثلاثاء">الثلاثاء</label><label><input type="checkbox" name="gd" value="الأربعاء">الأربعاء</label><label><input type="checkbox" name="gd" value="الخميس">الخميس</label><label><input type="checkbox" name="gd" value="الجمعة">الجمعة</label></div></div>
+<div class="row">
+<div class="q"><label>وقت الجيم *</label><input type="time" data-q="وقت الجيم" data-req></div>
+<div class="q"><label>مدة الحصة المتاحة *</label><select data-q="مدة حصة الجيم" data-req><option value="">اختر...</option><option>30-45 دقيقة</option><option>45-60 دقيقة</option><option>60-75 دقيقة</option><option>أكثر من 75 دقيقة</option></select></div>
+</div>
+<div class="q"><span class="t">الجيم يلي بتتمرن فيه *</span><div class="opts" data-q="تجهيز الجيم" data-type="radio" data-req><label><input type="radio" name="eq" value="جيم كامل (أوزان حرة + أجهزة)">جيم كامل (أوزان حرة + أجهزة)</label><label><input type="radio" name="eq" value="جيم صغير / أدوات محدودة">جيم صغير / أدوات محدودة</label><label><input type="radio" name="eq" value="بالبيت">بالبيت</label></div></div>
+<div class="q"><span class="t">فيك توصل لملعب أو مساحة للركض خارج تمرين الفريق؟</span><div class="opts" data-q="ملعب للسرعة" data-type="radio"><label><input type="radio" name="field" value="نعم">نعم</label><label><input type="radio" name="field" value="لا">لا</label></div></div>
+<div class="q"><label>إذا بتعرف أرقامك (اختياري)</label><input type="text" placeholder="مثال: سكوات 100كغ × 5، ديدلفت 120كغ، سرعة 30م 4.3 ث" data-q="أرقام القوة والسرعة"></div>
+</section>
+
+<section>
+<h2>6. الإصابات والصحة</h2>
+<div class="q"><span class="t">عندك إصابة أو ألم حالياً؟ *</span><div class="opts" data-q="ألم أو إصابة حالية" data-type="check" data-req id="injNow"><label><input type="checkbox" name="inj" value="لا يوجد">لا يوجد</label><label><input type="checkbox" name="inj" value="ركبة">ركبة</label><label><input type="checkbox" name="inj" value="كاحل">كاحل</label><label><input type="checkbox" name="inj" value="عضلة خلفية (هامسترينغ)">عضلة خلفية (هامسترينغ)</label><label><input type="checkbox" name="inj" value="فخذ أمامي">فخذ أمامي</label><label><input type="checkbox" name="inj" value="العانة / الأدكتور">العانة / الأدكتور</label><label><input type="checkbox" name="inj" value="ربلة الساق (بطة الرجل)">ربلة الساق (بطة الرجل)</label><label><input type="checkbox" name="inj" value="أسفل الظهر">أسفل الظهر</label><label><input type="checkbox" name="inj" value="كتف">كتف</label><label><input type="checkbox" name="inj" value="غير ذلك">غير ذلك</label></div></div>
+<div class="q" id="injDetails" hidden><label>احكيلي عن الإصابة: من إمتى، شخّصها دكتور؟ عم تعمل علاج فيزيائي؟ *</label><textarea data-q="تفاصيل الإصابة الحالية" data-req-inj></textarea></div>
+<div class="q"><label>إصابات قديمة أو عمليات <span class="hint">(رباط صليبي، غضروف، تمزقات...)</span></label><textarea data-q="إصابات أو عمليات سابقة"></textarea></div>
+<div class="q"><label>أمراض مزمنة أو أدوية</label><input type="text" placeholder="اكتب لا يوجد إذا ما في" data-q="أمراض / أدوية"></div>
+</section>
+
+<section>
+<h2>7. الأكل</h2>
+<div class="row">
+<div class="q"><label>كم وجبة بتاكل باليوم؟ *</label><select data-q="عدد الوجبات" data-req><option value="">اختر...</option><option>1-2</option><option>3</option><option>4</option><option>5 أو أكثر</option></select></div>
+<div class="q"><label>كم لتر مي بتشرب؟</label><select data-q="شرب المي"><option value="">اختر...</option><option>أقل من 1 لتر</option><option>1-2 لتر</option><option>2-3 لتر</option><option>أكثر من 3</option></select></div>
+</div>
+<div class="q"><label>شو بتاكل قبل التمرين أو المباراة؟</label><input type="text" placeholder="مثال: ما باكل شي، سندويشة، تمر وموز..." data-q="الأكل قبل التمرين/المباراة"></div>
+<div class="q"><label>أكلات ما بتحبها أو عندك حساسية منها</label><input type="text" data-q="أكلات ما بيحبها / حساسية"></div>
+<div class="row">
+<div class="q"><label>مين بيطبخلك؟</label><select data-q="مين بيطبخ"><option value="">اختر...</option><option>أنا</option><option>البيت / العيلة</option><option>بشتري جاهز أغلب الوقت</option></select></div>
+<div class="q"><label>عندك ميزان أكل؟</label><select data-q="ميزان أكل"><option value="">اختر...</option><option>نعم</option><option>لا</option></select></div>
+</div>
+<div class="q"><span class="t">المكملات يلي بتاخدها</span><div class="opts" data-q="المكملات" data-type="check"><label><input type="checkbox" name="sup" value="ولا شي">ولا شي</label><label><input type="checkbox" name="sup" value="بروتين (واي)">بروتين (واي)</label><label><input type="checkbox" name="sup" value="كرياتين">كرياتين</label><label><input type="checkbox" name="sup" value="كافيين / بري وورك أوت">كافيين / بري وورك أوت</label><label><input type="checkbox" name="sup" value="فيتامينات">فيتامينات</label><label><input type="checkbox" name="sup" value="مشروبات طاقة">مشروبات طاقة</label></div></div>
+</section>
+
+<section>
+<h2>8. يومك ونومك</h2>
+<div class="row">
+<div class="q"><label>وقت الاستيقاظ *</label><input type="time" data-q="وقت الاستيقاظ" data-req></div>
+<div class="q"><label>وقت النوم *</label><input type="time" data-q="وقت النوم" data-req></div>
+</div>
+<div class="row">
+<div class="q"><label>الشغل / الدراسة وساعاته</label><input type="text" placeholder="مثال: طالب جامعة 9 لـ 2" data-q="الشغل / الدراسة"></div>
+<div class="q"><label>جودة نومك</label><select data-q="جودة النوم"><option value="">اختر...</option><option>منيحة</option><option>متوسطة</option><option>سيئة / بصحى كتير</option></select></div>
+</div>
+</section>
+
+<section>
+<h2>9. الخدمة يلي بدك ياها</h2>
+<div class="q"><span class="t">شو بدك بالضبط؟ *</span><div class="opts" data-q="الخدمة المطلوبة" data-type="radio" data-req><label><input type="radio" name="svc" value="برنامج تدريب + نظام غذائي">برنامج تدريب + نظام غذائي</label><label><input type="radio" name="svc" value="برنامج تدريب جيم فقط">برنامج تدريب جيم فقط</label><label><input type="radio" name="svc" value="نظام غذائي فقط">نظام غذائي فقط</label></div></div>
+<div class="q"><label>شي تاني بدك ياني أعرفه؟</label><textarea data-q="ملاحظات"></textarea></div>
+</section>
+</form>
+<p class="note">معلوماتك بتنحفظ على جهازك لحد ما تبعتها، فيك تكمّل بعدين.</p>
+</div>
+
+<div class="send">
+<div class="err" id="err">في أسئلة مطلوبة ما انعبّت، علّمتلك ياها بالأحمر.</div>
+<button type="button" id="sendBtn">إرسال على واتساب</button>
+</div>
+
+<script src="../assets/js/timepick.js?v=20261203"></script>
+<script>
+(function(){
+  var WA = "963987461750";
+  var KEY = "gm-football-form-v1";
+  var form = document.getElementById("f");
+  var bar = document.getElementById("bar");
+  var blocks = [].slice.call(form.querySelectorAll("[data-q]"));
+  var guardianQ = document.getElementById("guardianQ");
+  var teamDetails = document.getElementById("teamDetails");
+  var injDetails = document.getElementById("injDetails");
+
+  function valueOf(el){
+    var t = el.getAttribute("data-type");
+    if (t === "radio"){ var r = el.querySelector("input:checked"); return r ? r.value : ""; }
+    if (t === "check"){ return [].slice.call(el.querySelectorAll("input:checked")).map(function(i){return i.value;}).join("، "); }
+    return el.value.trim();
+  }
+  function minor(){ var a = parseInt(document.getElementById("age").value, 10); return a > 0 && a < 18; }
+  function team(){ var v = valueOf(document.getElementById("teamCount")); return v !== "" && v !== "0"; }
+  function injured(){ return [].some.call(document.querySelectorAll("#injNow input:checked"), function(i){ return i.value !== "لا يوجد"; }); }
+  function isReq(b){
+    return b.hasAttribute("data-req") || (b.hasAttribute("data-req-team") && team()) ||
+      (b.hasAttribute("data-req-minor") && minor()) || (b.hasAttribute("data-req-inj") && injured());
+  }
+  function visible(b){ return ![guardianQ, teamDetails, injDetails].some(function(s){ return s.hidden && s.contains(b); }); }
+  function sync(){
+    guardianQ.hidden = !minor();
+    teamDetails.hidden = !team();
+    injDetails.hidden = !injured();
+    var req = blocks.filter(function(b){ return isReq(b) && visible(b); });
+    var done = req.filter(function(b){ return valueOf(b); }).length;
+    bar.style.width = (req.length ? Math.round(done / req.length * 100) : 0) + "%";
+  }
+  function save(){
+    try {
+      var data = blocks.map(function(b){
+        return b.getAttribute("data-type") ? [].slice.call(b.querySelectorAll("input")).map(function(x){return x.checked;}) : b.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!data) return;
+      blocks.forEach(function(b, i){
+        if (data[i] == null) return;
+        if (b.getAttribute("data-type")){ var ins = b.querySelectorAll("input"); data[i].forEach(function(c, j){ if (ins[j]) ins[j].checked = c; }); }
+        else b.value = data[i];
+      });
+    } catch(e){}
+  }
+  load(); sync();
+  function onEdit(e){
+    /* "لا يوجد" and an injury area can't both be ticked */
+    if (e.target.name === "inj" && e.target.checked){
+      document.querySelectorAll("#injNow input").forEach(function(i){
+        if (i !== e.target && ((e.target.value === "لا يوجد") !== (i.value === "لا يوجد"))) i.checked = false;
+      });
+    }
+    var b = e.target.closest("[data-q]"); if (b) b.classList.remove("bad");
+    if (!form.querySelector(".bad")) document.getElementById("err").style.display = "none";
+    sync(); save();
+  }
+  form.addEventListener("input", onEdit);
+  form.addEventListener("change", onEdit);
+
+  document.getElementById("sendBtn").addEventListener("click", function(){
+    var missing = blocks.filter(function(b){ return isReq(b) && visible(b) && !valueOf(b); });
+    blocks.forEach(function(b){ b.classList.toggle("bad", missing.indexOf(b) !== -1); });
+    var err = document.getElementById("err");
+    if (missing.length){
+      err.style.display = "block";
+      missing[0].scrollIntoView({behavior: "smooth", block: "center"});
+      return;
+    }
+    err.style.display = "none";
+    var lines = ["⚽ طلب اشتراك — برنامج لاعبي كرة القدم | George Mousa", ""];
+    form.querySelectorAll("section").forEach(function(sec){
+      var rows = [].slice.call(sec.querySelectorAll("[data-q]")).filter(function(b){ return visible(b) && valueOf(b); });
+      if (!rows.length) return;
+      lines.push("*" + sec.querySelector("h2").textContent + "*");
+      rows.forEach(function(b){ lines.push("▪️ " + b.getAttribute("data-q") + ": " + valueOf(b)); });
+      lines.push("");
+    });
+    window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+  });
+})();
+</script>
+</body>
+</html>
