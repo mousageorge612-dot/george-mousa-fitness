@@ -1,4 +1,4 @@
-const CACHE = 'gm-habits-v5';
+const CACHE = 'gm-habits-v6';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './assets/styles.css', './assets/app.js',

@@ -95,11 +95,28 @@
     ['🔁', 'لا تفوّت مرتين', 'كلنا منفوّت أيام. الغلطة مش إنك تفوّت يوم، الغلطة إنك تفوّت يومين ورا بعض، لأنه هيك بتبلّش عادة جديدة. يوم سيء ما بيخرب شي، المهم ترجع بكرا.'],
     ['🏠', 'صمّم محيطك', 'المحيط أقوى من قوة الإرادة. حط الفاكهة على الطاولة، والمي قدامك، وشنطة الجيم جنب الباب. وخبّي الحلويات والموبايل. خلّي الخيار الصح هو الأسهل.']
   ];
+  var LAWS2 = [
+    ['🔁', 'حلقة العادة', 'كل عادة إلها 3 أجزاء: إشارة بتطلق التصرف، روتين (التصرف نفسه)، ومكافأة بتخلي دماغك يتذكر الحلقة. مع التكرار الدماغ بيوقف يفكر وبيصير التصرف تلقائي. لتغيّر عادة، لازم تعرف أجزاءها الثلاثة.'],
+    ['🔑', 'القاعدة الذهبية لتغيير العادة', 'ما فيك تمحي عادة سيئة، بس فيك تبدّلها: خلّي نفس الإشارة ونفس المكافأة، وغيّر الروتين بالنص. إذا بتدخّن لما تتوتر لأنك بدك ترتاح، دوّر على شي تاني بيعطيك نفس الراحة: مشي، مي، تنفّس.'],
+    ['🎯', 'شو المكافأة الحقيقية؟', 'كتير مرات يلي منشتهيه مش الشي نفسه. يلي بياكل حلو العصر ممكن يكون بدّو استراحة أو حديث مع حدا. جرّب مكافآت مختلفة لتعرف شو يلي عم تدوّر عليه فعلاً.'],
+    ['🔍', 'اكتشف الإشارة', 'أغلب الإشارات بتنقسم لخمسة: المكان، الوقت، الحالة النفسية، الناس يلي حواليك، وآخر شي صار قبل. سجّل هالخمسة كل ما تجيك الرغبة، وبعد كم مرة رح يبيّن النمط.'],
+    ['🧲', 'الاشتهاء هو المحرّك', 'العادة بتصير قوية لما الدماغ يبلّش يشتهي المكافأة قبل ما يوصلها. لهيك اربط العادة الحلوة بمكافأة بتحبها فوراً، لحتى دماغك يشتهيها.'],
+    ['🧱', 'العادات المحورية', 'في عادات إذا تغيّرت بتسحب معها عادات تانية. الرياضة أشهرها: يلي بيتمرن بيصير ياكل أحسن، ينام أحسن، ويدخّن أقل. ركّز على عادة محورية وحدة وخلّيها أولويتك.'],
+    ['🏅', 'الانتصارات الصغيرة', 'نجاح صغير بيعطيك إحساس إنك قادر، وهالإحساس بيفتح الطريق لنجاح أكبر. احتفل بكل ✓ مهما كانت صغيرة.'],
+    ['💪', 'قوة الإرادة متل العضلة', 'الإرادة بتتعب على آخر النهار، بس كمان بتقوى مع التمرين. وأحسن طريقة إنك تخطط مسبقاً للحظات الصعبة: «إذا صار كذا، رح أعمل كذا». هيك ما بتحتاج تقرر وإنت تعبان.'],
+    ['🤝', 'الإيمان والمجموعة', 'التغيير بيثبت أكتر لما تآمن إنه ممكن، وهالإيمان بيكبر لما تكون مع ناس عم يتغيّروا متلك. خبّر صاحب بهدفك أو اعمل معه عقد عادة.']
+  ];
+  var CUES = { time: '⏰ الوقت', place: '📍 المكان', feel: '😵 شعور', people: '👥 ناس', before: '↩️ شي صار قبل' };
+  var FEELS = { stress: 'متوتر', bored: 'زهقان', tired: 'تعبان', sad: 'زعلان', happy: 'مبسوط', social: 'مع ناس' };
+  var REWARDS = { relax: 'راحة وهدوء', fun: 'تسلية', energy: 'طاقة', social: 'ونسة مع ناس', escape: 'هروب من ضغط', taste: 'طعم حلو' };
+  var REPLACE = { relax: '5 أنفاس عميقة أو مشي 5 دقايق', fun: 'فيديو قصير أو أغنية بتحبها', energy: 'كاسة مي باردة وحركة دقيقتين', social: 'اتصال أو رسالة لصاحب', escape: 'اكتب شو مضايقك بسطرين', taste: 'فاكهة أو تمر أو علكة بلا سكر' };
   var QUOTES = [
     ['ما بترتفع لمستوى أهدافك، بتنزل لمستوى أنظمتك.', 'جيمس كلير'],
     ['كل فعل بتعمله هو صوت للشخص يلي بدك تصيره.', 'جيمس كلير'],
     ['النجاح هو نتيجة عادات يومية، مش تحوّلات بتصير مرة بالعمر.', 'جيمس كلير'],
-    ['كل ما يُقاس يتحسّن.', 'بيتر دراكر']
+    ['كل ما يُقاس يتحسّن.', 'بيتر دراكر'],
+    ['ما فيك تمحي عادة سيئة، بس فيك تبدّلها.', 'تشارلز دويغ'],
+    ['التغيير ممكن يصير، إذا فهمت كيف بتشتغل العادة.', 'تشارلز دويغ']
   ];
 
   /* ---------------- habit logic ---------------- */
@@ -250,11 +267,22 @@
   function urgeSheet(h) {
     openSheet('<h2>🌊 ركوب موجة الرغبة</h2><p class="muted" style="margin-top:-4px">الرغبة متل الموجة: بتعلى، بتوصل للقمة، وبتنزل لحالها خلال دقايق. ما لازم تحاربها، بس راقبها وتنفّس معي.</p>' +
       (h.why ? '<div class="idbox tip"><small>تذكّر ليش بدك تتركها</small><b>' + esc(h.why) + '</b></div>' : '') +
+      '<div class="field"><label>🔍 شو صار هلق؟ (منكتشف النمط سوا)</label>' + chips('ucue', CUES, null) + '</div>' +
+      '<div class="field"><label>شو حاسس؟</label>' + chips('ufeel', FEELS, null) + '</div>' +
+      (h.lalt || h.lrew ? '<div class="idbox"><small>الروتين البديل (نفس المكافأة)</small><b>' + esc(h.lalt || REPLACE[h.lrew]) + '</b></div>' : '') +
       '<div class="breath"><div class="bcircle" id="bc"><span id="bt">جاهز؟</span></div><div class="bclock num" id="bk">3:00</div></div>' +
       '<button class="btn" id="ub">ابدأ 3 دقايق</button>' +
+      '<button class="btn ghost" id="uslip" style="margin-top:8px">زلّيت هالمرة 😔</button>' +
       (h.cue ? '<p class="hint" style="margin-top:10px">💡 البديل يلي خططتله: <b>' + esc(h.cue) + '</b></p>' : ''), function (b) {
+      bindChips(b);
+      var logU = function (slip) { (h.ulog = h.ulog || []).push({ at: Date.now(), cue: chipVal(b, 'ucue') || '', feel: chipVal(b, 'ufeel') || '', slip: slip ? 1 : 0 }); if (h.ulog.length > 120) h.ulog = h.ulog.slice(-120); save(); };
+      $('#uslip', b).addEventListener('click', function () {
+        logU(true); var t = todayStr(); if (isDue(h, t) && W(h.log[t])) { delete h.log[t]; }
+        save(); syncReminders(); closeSheet(); keepScroll(render);
+        toast('مش نهاية العالم. سجّلناها لنفهم الإشارة. المهم لا تفوّت مرتين 💪');
+      });
       $('#ub', b).addEventListener('click', function () {
-        var btn = this; if (btn.hasAttribute('data-close')) return; btn.disabled = true; btn.textContent = 'تنفّس…';
+        var btn = this; if (btn.hasAttribute('data-close')) return; logU(false); btn.disabled = true; btn.textContent = 'تنفّس…';
         var left = 180, phase = 0, ph = [['شهيق', 4, 'in'], ['احبس', 4, 'hold'], ['زفير', 6, 'out']], pl = 0;
         var step = function () {
           var bc = $('#bc'), bt = $('#bt'), bk = $('#bk'); if (!bc) { clearInterval(urgeTimer); return; }
@@ -273,6 +301,29 @@
   }
 
   /* ---- weekly review (Sunday) ---- */
+  function scorecardSheet() {
+    S.scorecard = S.scorecard || [];
+    var draw = function (b) {
+      $('#scl', b).innerHTML = S.scorecard.length ? S.scorecard.map(function (x, i) {
+        return '<div class="scrow"><span class="n">' + esc(x.t) + '</span><span class="sv">' + ['+', '=', '-'].map(function (v) { return '<button type="button" class="' + (x.v === v ? 'on v' + (v === '+' ? 'p' : v === '-' ? 'm' : 'z') : '') + '" data-i="' + i + '" data-v="' + v + '">' + v + '</button>'; }).join('') + '</span>' +
+          (x.v === '-' ? '<button type="button" class="tinybtn" data-mk="quit" data-i="' + i + '">بدّلها</button>' : '') + '<button type="button" class="x" data-del="' + i + '">×</button></div>';
+      }).join('') : '<p class="muted" style="font-size:13px">مثلاً: بصحى وبمسك الموبايل، بشرب قهوة، بفطر، بروح عالشغل…</p>';
+      var c = { '+': 0, '=': 0, '-': 0 }; S.scorecard.forEach(function (x) { c[x.v]++; });
+      $('#scs', b).innerHTML = S.scorecard.length ? '<span class="vp">+ ' + c['+'] + '</span><span class="vz">= ' + c['='] + '</span><span class="vm">− ' + c['-'] + '</span>' : '';
+    };
+    openSheet('<h2>📋 بطاقة تقييم العادات</h2><p class="muted" style="margin-top:-4px">ما تحكم على حالك، بس لاحظ. <b>+</b> بتقرّبك من هويتك، <b>=</b> عادية، <b>−</b> بتبعدك.</p>' +
+      '<form class="row-add" id="scf"><input name="t" maxlength="60" placeholder="شو بتعمل بعدين؟" required><button class="btn sm" type="submit">+</button></form>' +
+      '<div class="scsum" id="scs"></div><div id="scl"></div>', function (b) {
+      draw(b);
+      $('#scf', b).addEventListener('submit', function (e) { e.preventDefault(); var v = this.t.value.trim(); if (!v) return; S.scorecard.push({ t: v, v: '=' }); this.t.value = ''; save(); draw(b); });
+      $('#scl', b).addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.hasAttribute('data-v')) { S.scorecard[+t.getAttribute('data-i')].v = t.getAttribute('data-v'); save(); draw(b); }
+        else if (t.hasAttribute('data-del')) { S.scorecard.splice(+t.getAttribute('data-del'), 1); save(); draw(b); }
+        else if (t.hasAttribute('data-mk')) { var x = S.scorecard[+t.getAttribute('data-i')]; habitForm({ icon: '🚫', name: 'بدون ' + x.t, kind: 'quit' }); }
+      });
+    });
+  }
   function reviewDue() { var t = todayStr(), wd = parseD(t).getDay(); return S.habits.length && (wd === 0 || wd === 1) && !S.reviews[weekKey(t)] && daysBetween(S.profile.created, t) >= 5; }
   function reviewCard() {
     if (!reviewDue()) return '';
@@ -505,7 +556,7 @@
       (due.length ? '<section class="card daytop">' + ring(pct, 76) + '<div class="txt"><b>' + num(done) + ' من ' + num(due.length) + ' عادات اليوم</b><small>' +
         (pct === 100 ? 'يوم كامل! كل ✓ صوت لهويتك الجديدة 🔥' : 'كل عادة بتعملها هي صوت للشخص يلي بدك تصيره.') + '</small></div></section>' : '') +
       '<div class="section-title"><b>عاداتي</b><button class="btn sm ghost" data-act="addHabit">+ عادة</button></div>' +
-      (due.length ? '<div class="habits" id="hlist">' + due.map(habitCard).join('') + '</div>' :
+      (due.length ? '<div class="habits" id="hlist">' + due.slice().sort(function (a, b) { return (b.keystone ? 1 : 0) - (a.keystone ? 1 : 0); }).map(habitCard).join('') + '</div>' :
         '<div class="card empty">🌱 ما في عادات لليوم.<br>ابدأ بعادة وحدة صغيرة كتير، أصغر مما بتتخيّل.<br><br><button class="btn sm" data-act="addHabit">أضف أول عادة</button></div>') +
       chTodayCard() +
       (S.profile.trains ? fitStrip() : '') +
@@ -520,7 +571,7 @@
     var today = todayStr(), on = W(h.log[today]), s = hStats(h);
     return '<div class="habit-card' + (on ? ' done' : '') + '" id="h-' + h.id + '">' +
       '<span class="chic">' + h.icon + '</span>' +
-      '<button class="hmain" data-act="habitOpen" data-id="' + h.id + '"><b>' + esc(h.name) + '</b><small>' +
+      '<button class="hmain" data-act="habitOpen" data-id="' + h.id + '"><b>' + (h.keystone ? '<span class="kstag">🧱 محورية</span>' : '') + esc(h.name) + '</b><small>' +
       (h.stack ? esc(h.stack) : h.cue ? esc(h.cue) : (h.kind === 'quit' ? 'عادة بدّي أتركها' : '')) + '</small>' +
       '<div style="display:flex;align-items:center;gap:8px">' + dots(h) + (s.streak ? '<span class="hstreak">🔥 ' + num(s.streak) + '</span>' : '') +
       (s.missedLast && !on ? '<span class="missed">لا تفوّت مرتين!</span>' : '') + (h.time && !on ? '<span class="htime">⏰ ' + t12(h.time) + '</span>' : '') + '</div>' +
@@ -582,15 +633,22 @@
       '<p class="hint">✨ <b>خلّيها جذابة:</b> اربطها بشي بتحبه، أو كافئ حالك بعدها.</p>' +
       field('بس أعملها، بسمح لحالي...', '<input name="bundle" maxlength="80" value="' + esc(p.bundle || '') + '" placeholder="أشرب قهوتي المفضّلة / أسمع البودكاست">') +
       field('ليش هالعادة مهمة إلك؟', '<input name="why" maxlength="100" value="' + esc(p.why || '') + '" placeholder="لأني بدي كون قدوة لولادي">') +
+      '<div class="loopbox" id="loopq"' + ((p.kind || 'build') === 'quit' ? '' : ' hidden') + '><p class="hint">🔁 <b>حلقة العادة:</b> ما فيك تمحيها، بس فيك تبدّلها. خلّي الإشارة والمكافأة، وغيّر الروتين.</p>' +
+      '<div class="field"><label>شو بيطلقها عادةً؟</label>' + chips('lcue', CUES, p.lcue || null) + '</div>' +
+      '<div class="field"><label>شو المكافأة الحقيقية يلي بتدوّر عليها؟</label>' + chips('lrew', REWARDS, p.lrew || null) + '</div>' +
+      field('الروتين البديل (نفس المكافأة، تصرف أحسن)', '<input name="lalt" maxlength="80" value="' + esc(p.lalt || '') + '" placeholder="بمشي 5 دقايق وبشرب مي">') + '</div>' +
+      '<p class="hint">💪 <b>خطة اللحظة الصعبة:</b> قرّر هلق، لحتى ما تحتاج إرادة بعدين.</p>' +
+      field('إذا... رح...', '<input name="ifthen" maxlength="100" value="' + esc(p.ifthen || '') + '" placeholder="إذا رجعت تعبان، رح أعمل نسخة الدقيقتين بس">') +
+      '<label class="ks"><input type="checkbox" name="keystone"' + (p.keystone ? ' checked' : '') + '> <span>🧱 عادة محورية <small>عادة إذا ثبتت بتسحب معها غيرها (متل الرياضة أو النوم). بتطلع أول وحدة.</small></span></label>' +
       '<p class="hint">⚡ <b>خلّيها سهلة:</b> شو النسخة يلي بتاخد أقل من دقيقتين؟</p>' +
       field('نسخة الدقيقتين', '<input name="tiny" maxlength="80" value="' + esc(p.tiny || '') + '" placeholder="أقرأ صفحة وحدة">') +
       '<button class="btn" type="submit">' + (p.id ? 'حفظ' : 'أضف العادة 🌱') + '</button></form>', function (b) {
-      var f = $('#hf', b); bindChips(f);
+      var f = $('#hf', b); bindChips(f, function () { $('#loopq', f).hidden = chipVal(f, 'kind') !== 'quit'; var r = chipVal(f, 'lrew'); if (r && !f.lalt.value) f.lalt.placeholder = REPLACE[r]; });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var dd = chipVals(f, 'days').map(Number);
         if (!dd.length) return toast('اختار يوم واحد على الأقل');
-        var data = { icon: chipVal(f, 'icon') || '🎯', name: f.name.value.trim(), kind: chipVal(f, 'kind') || 'build', days: dd, identity: f.identity.value.trim(), stack: f.stack.value.trim(), cue: f.cue.value.trim(), tiny: f.tiny.value.trim(), time: f.time.value || '', bundle: f.bundle.value.trim(), why: f.why.value.trim() };
+        var data = { icon: chipVal(f, 'icon') || '🎯', name: f.name.value.trim(), kind: chipVal(f, 'kind') || 'build', days: dd, identity: f.identity.value.trim(), stack: f.stack.value.trim(), cue: f.cue.value.trim(), tiny: f.tiny.value.trim(), time: f.time.value || '', bundle: f.bundle.value.trim(), why: f.why.value.trim(), ifthen: f.ifthen.value.trim(), keystone: f.keystone.checked, lcue: chipVal(f, 'lcue') || '', lrew: chipVal(f, 'lrew') || '', lalt: f.lalt.value.trim() };
         if (!data.name) return;
         if (p.id) Object.assign(hById(p.id), data);
         else S.habits.push(Object.assign({ id: uid(), created: todayStr(), log: {} }, data));
@@ -604,6 +662,23 @@
     var next = [7, 21, 30, 66].filter(function (x) { return x > s.streak; })[0];
     return '<div class="autobar"><div class="ab-h"><b>🧠 رحلة التلقائية</b><span>' + num(n) + ' / 66</span></div><div class="t"><i style="width:' + pct + '%"></i></div>' +
       '<small>' + (n >= 66 ? 'صارت العادة جزء منك 👑' : 'بالمتوسط 66 مرة لتصير العادة تلقائية. ' + (next ? 'الوسام الجاي: ' + next + ' يوم ورا بعض.' : '')) + '</small></div>';
+  }
+  function levelUpBox(h) {
+    if (h.kind === 'quit') return '';
+    var t = todayStr(), due = 0, win = 0;
+    for (var i = 1; i <= 14; i++) { var d = addDays(t, -i); if (d >= h.created && isDue(h, d)) { due++; if (h.log[d] === 1) win++; } }
+    if (due < 8 || win / due < 0.9) return '';
+    return '<div class="idbox tip lvup"><small>🎚️ قاعدة المستوى المناسب</small><b>التزمت ' + num(win + '/' + due) + ' آخر أسبوعين. العادة صارت سهلة عليك، والملل هو العدو الجاي. جاهز تكبّرها 10% بس؟</b><button class="btn sm" data-act="habitEdit" data-id="' + h.id + '">كبّرها شوي</button></div>';
+  }
+  function patternBox(h) {
+    var L = h.ulog || []; if (L.length < 3) return h.kind === 'quit' ? '<p class="muted" style="font-size:12px">🔍 سجّل 3 رغبات على الأقل (من زر 🌊) لنكشفلك النمط: إمتى وليش بتجيك.</p>' : '';
+    var top = function (key, map) { var c = {}; L.forEach(function (x) { if (x[key]) c[x[key]] = (c[x[key]] || 0) + 1; }); var k = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; })[0]; return k ? map[k] : ''; };
+    var band = { 0: 'الصبح', 1: 'الضهر', 2: 'العصر', 3: 'المسا', 4: 'بالليل' }, bc = {};
+    L.forEach(function (x) { var hr = new Date(x.at).getHours(), k = hr < 11 ? 0 : hr < 14 ? 1 : hr < 18 ? 2 : hr < 22 ? 3 : 4; bc[k] = (bc[k] || 0) + 1; });
+    var tb = Object.keys(bc).sort(function (a, b) { return bc[b] - bc[a]; })[0];
+    var slips = L.filter(function (x) { return x.slip; }).length, beat = L.length - slips;
+    return '<div class="pattern"><b>🔍 النمط يلي اكتشفناه</b><p>أغلب رغباتك بتجي <b class="gold">' + band[tb] + '</b>' + (top('feel', FEELS) ? '، لما تكون <b class="gold">' + top('feel', FEELS) + '</b>' : '') + (top('cue', CUES) ? '، وإشارتها الأكثر: <b class="gold">' + top('cue', CUES) + '</b>' : '') + '.</p>' +
+      '<small>قاومت ' + num(beat) + ' من ' + num(L.length) + ' مرة. خطّط بديلك لهاد الوقت بالذات.</small></div>';
   }
   function habitDetail(h) {
     var s = hStats(h), today = todayStr(), cells = '';
@@ -622,9 +697,12 @@
       (h.bundle ? '<div class="idbox"><small>مكافأتك</small><b>' + esc(h.bundle) + '</b></div>' : '') +
       (h.why ? '<div class="idbox"><small>ليش مهمة إلك</small><b>' + esc(h.why) + '</b></div>' : '') +
       (h.time ? '<div class="idbox"><small>التذكير</small><b>⏰ ' + t12(h.time) + (S.notif.on ? '' : ' (التذكيرات مطفية)') + '</b></div>' : '') +
-      autoBar(s) +
+      (h.ifthen ? '<div class="idbox"><small>خطة اللحظة الصعبة</small><b>' + esc(h.ifthen) + '</b></div>' : '') +
+      (h.kind === 'quit' && (h.lcue || h.lrew || h.lalt) ? '<div class="loopview"><span><small>الإشارة</small><b>' + (CUES[h.lcue] || '؟') + '</b></span><i>←</i><span class="alt"><small>الروتين الجديد</small><b>' + esc(h.lalt || REPLACE[h.lrew] || '؟') + '</b></span><i>←</i><span><small>المكافأة</small><b>' + (REWARDS[h.lrew] || '؟') + '</b></span></div>' : '') +
+      autoBar(s) + levelUpBox(h) + patternBox(h) +
       (h.kind === 'quit' ? '<div class="idbox tip"><small>رغبات قاومتها</small><b>🌊 ' + num(h.urges || 0) + '</b></div><button class="btn ghost" data-act="urge" data-id="' + h.id + '">🌊 عندي رغبة هلق</button>' : '') +
       '<div class="actions2"><button class="btn ghost" data-act="habitEdit" data-id="' + h.id + '">تعديل</button><button class="btn ghost" data-act="habitShare" data-id="' + h.id + '">شارك إنجازك</button></div>' +
+      '<button class="btn ghost" data-act="contract" data-id="' + h.id + '">🤝 عقد عادة مع صاحب</button>' +
       '<button class="btn danger" data-act="habitDelete" data-id="' + h.id + '">حذف العادة</button>');
   }
 
@@ -752,6 +830,8 @@
     page.innerHTML =
       '<div class="stats"><div class="stat"><b>' + num(votes) + '</b><span>صوت لهويتك 🗳️</span></div><div class="stat"><b>' + num(rate7 + '%') + '</b><span>التزام آخر 7 أيام</span></div><div class="stat"><b>' + num(days) + '</b><span>يوم مع التطبيق</span></div></div>' +
       levelCard(votes) +
+      '<section class="card"><h3><span>📋 بطاقة تقييم العادات</span><span class="sub">الوعي قبل التغيير</span></h3><p class="muted" style="font-size:13px;margin:0 0 10px">اكتب شو بتعمل بيومك العادي من الصبح للمسا، وقيّم كل شي: بيقرّبك من الشخص يلي بدك تصيره ولا بيبعدك؟</p>' +
+      '<button class="btn sm" data-act="scorecard">' + ((S.scorecard || []).length ? 'افتح بطاقتي (' + S.scorecard.length + ')' : 'ابدأ البطاقة') + '</button></section>' +
       (S.profile.identity && S.profile.identity.length ? '<section class="card"><h3>🪪 الشخص يلي عم تصيره</h3><div class="chips">' + S.profile.identity.map(function (k) { return '<span class="chip on">' + (IDENTITIES[k] || k) + '</span>'; }).join('') + '</div></section>' : '') +
       '<section class="card"><h3>📊 التزامك بكل عادة <span class="sub">آخر 30 يوم</span></h3>' +
       (hs.length ? hs.map(function (h) { var s = hStats(h); return '<div class="hbar"><span class="n">' + h.icon + ' ' + esc(h.name) + '</span><span class="t"><i style="width:' + s.rate + '%"></i></span><em>' + num(s.rate + '%') + '</em></div>'; }).join('') : '<div class="empty">أضف عادات لتشوف تقدّمك هون.</div>') + '</section>' +
@@ -759,7 +839,9 @@
       '<p class="muted" style="font-size:13px;margin:8px 0 0">لو تحسّنت 1% كل يوم، بعد سنة بتكون أحسن بحوالي <b class="gold">37 ضعف</b>. إنت هلق باليوم ' + num(days) + ' من رحلتك.</p></section>' +
       '<div class="section-title"><b>📘 تعلّم: مبادئ العادات الذرية</b></div>' +
       '<div class="learn">' + LAWS.map(function (l, i) { return '<details class="lcard"' + (i === 0 ? ' open' : '') + '><summary><span>' + l[0] + '</span>' + l[1] + '</summary><p>' + l[2] + '</p></details>'; }).join('') + '</div>' +
-      '<p class="muted" style="font-size:12px;margin:0">الأفكار مستوحاة من كتاب "العادات الذرية" (Atomic Habits) لجيمس كلير. ننصحك تقرأه.</p>' +
+      '<div class="section-title"><b>📗 تعلّم: قوة العادات</b></div>' +
+      '<div class="learn">' + LAWS2.map(function (l) { return '<details class="lcard"><summary><span>' + l[0] + '</span>' + l[1] + '</summary><p>' + l[2] + '</p></details>'; }).join('') + '</div>' +
+      '<p class="muted" style="font-size:12px;margin:0">الأفكار مستوحاة من كتابي "العادات الذرية" لجيمس كلير و"قوة العادات" لتشارلز دويغ. ننصحك تقرأهن.</p>' +
       coachCta() +
       '<button class="btn ghost" data-act="shareApp">شارك التطبيق مع صاحبك 🤝</button>';
   }
@@ -809,7 +891,7 @@
 
   var ACTIONS = {
     addHabit: habitPicker,
-    habitTpl: function (el) { var t = TEMPLATES[+el.getAttribute('data-i')]; habitForm({ icon: t.icon, name: t.name, kind: t.kind, days: t.days, identity: t.identity, stack: t.stack, cue: t.cue, tiny: t.tiny }); },
+    habitTpl: function (el) { var t = TEMPLATES[+el.getAttribute('data-i')]; habitForm({ icon: t.icon, name: t.name, kind: t.kind, days: t.days, identity: t.identity, stack: t.stack, cue: t.cue, tiny: t.tiny, keystone: t.c === 'fit' && t.name === 'تمرين', lalt: t.kind === 'quit' ? t.cue : '' }); },
     habitCustom: function () { habitForm({}); },
     habitToggle: function (el) {
       var h = hById(el.getAttribute('data-id')), t = todayStr(); if (!h) return;
@@ -825,6 +907,20 @@
     },
     urge: function (el, e) { if (e) e.stopPropagation(); var h = hById(el.getAttribute('data-id')); if (h) urgeSheet(h); },
     review: function () { reviewSheet(); },
+    scorecard: function () { scorecardSheet(); },
+    contract: function (el) {
+      var h = hById(el.getAttribute('data-id')); if (!h) return;
+      openSheet('<h2>🤝 عقد العادة</h2><p class="muted">الالتزام قدام حدا بيخلي الخسارة مؤلمة، وهاد بيساعدك تكمّل. اختار صاحب يراقبك، وحط "عقوبة" بسيطة إذا قصّرت.</p><form class="form" id="ctf">' +
+        field('اسم صاحبك', '<input name="who" required maxlength="30" placeholder="مثلاً: سامر">') +
+        field('إذا فوّتت يومين ورا بعض...', '<input name="pen" required maxlength="80" placeholder="بعزمه على قهوة">') +
+        '<button class="btn" type="submit">ابعت العقد على واتساب</button></form>', function (b) {
+        $('#ctf', b).addEventListener('submit', function (e) {
+          e.preventDefault();
+          var txt = '🤝 عقد عادة\nأنا ' + S.profile.name + '، ملتزم إني ' + h.icon + ' ' + h.name + (h.time ? ' الساعة ' + t12(h.time) : '') + ' كل يوم.\n' + (h.identity ? '🪪 ' + h.identity + '\n' : '') + 'إذا فوّتت يومين ورا بعض: ' + this.pen.value.trim() + '.\nيا ' + this.who.value.trim() + '، إنت الشاهد. حاسبني 💪\n\n(من تطبيق GM Habits المجاني: ' + SITE + '/#app)';
+          closeSheet(); openExternal('https://wa.me/?text=' + encodeURIComponent(txt));
+        });
+      });
+    },
     notifOn: function () { if (S.habits.some(function (h) { return h.time; })) enableNotif(function () { render(); }); else notifSettings(); },
     notifLater: function () { S.notif.hideCard = todayStr(); save(); keepScroll(render); },
     notifSet: function () { notifSettings(); },
@@ -928,7 +1024,7 @@
         '<button class="btn ghost" type="button" data-act="coach">تواصل مع الكوتش جورج</button>' +
         '<button class="btn ghost" type="button" data-act="site">موقع George Mousa</button>' +
         '<button class="btn danger" type="button" data-act="reset">مسح كل البيانات</button>' +
-        '<p class="muted" style="margin:0;font-size:12px;text-align:center">بياناتك محفوظة على جهازك. إذا فعّلت التذكيرات بننحفظ بس أوقات التذكير وأسماء العادات لنبعتلك الإشعار.<br>GM Habits v3.0 · مجاني من George Mousa Online Coaching</p></form>', function (b) {
+        '<p class="muted" style="margin:0;font-size:12px;text-align:center">بياناتك محفوظة على جهازك. إذا فعّلت التذكيرات بننحفظ بس أوقات التذكير وأسماء العادات لنبعتلك الإشعار.<br>GM Habits v3.1 · مجاني من George Mousa Online Coaching</p></form>', function (b) {
         var f = $('#sf', b); bindChips(f);
         f.addEventListener('submit', function (e) {
           e.preventDefault(); p.name = f.name.value.trim(); p.identity = chipVals(f, 'identity'); p.trains = chipVal(f, 'trains') === '1';

@@ -337,3 +337,31 @@ ol.steps{padding-inline-start:20px;line-height:2}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
 .confetti i{position:absolute;top:38%;width:8px;height:12px;border-radius:2px;opacity:0;animation:conf 1.3s ease-out forwards}
 @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),-260px) rotate(var(--r))}}
+/* v3.1: Power of Habit */
+.kstag{display:inline-block;font-size:10.5px;font-weight:900;color:#000;background:var(--gold);border-radius:99px;padding:0 7px;margin-inline-end:6px;vertical-align:middle}
+.ks{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700}
+.ks input{width:20px;height:20px;accent-color:#ffb800;margin-top:3px;flex:0 0 auto}
+.ks small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.loopbox{border:1px dashed rgba(255,184,0,.4);border-radius:14px;padding:4px 10px 10px}
+.loopview{display:flex;align-items:stretch;gap:4px;margin-bottom:8px}
+.loopview span{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.loopview span.alt{border-color:var(--green)}
+.loopview small{display:block;color:var(--muted);font-size:11px}
+.loopview b{font-size:12.5px}
+.loopview i{align-self:center;color:var(--gold);font-style:normal}
+.pattern{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.45);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.pattern p{margin:4px 0;font-size:13.5px}
+.pattern small{color:var(--muted);font-size:12px}
+.lvup .btn{margin-top:8px}
+.row-add{display:flex;gap:8px;margin-bottom:10px}
+.row-add input{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.scsum{display:flex;gap:8px;margin-bottom:8px;font-weight:900}
+.scsum span{border-radius:99px;padding:1px 10px;font-size:13px}
+.vp{background:rgba(37,211,102,.15);color:var(--green)}.vz{background:#222;color:var(--soft)}.vm{background:rgba(255,91,91,.15);color:var(--red)}
+.scrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.scrow .n{flex:1;font-size:14px}
+.scrow .sv{display:flex;gap:4px}
+.scrow .sv button{width:30px;height:30px;border-radius:9px;background:#1c1c1c;font-weight:900}
+.scrow .sv button.on.vp{background:var(--green);color:#000}.scrow .sv button.on.vm{background:var(--red);color:#000}.scrow .sv button.on.vz{background:#555}
+.scrow .x{color:var(--muted);font-size:20px;padding:0 4px}
+.scrow .tinybtn{margin-top:0}
