@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<script>if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<link rel="canonical" href="https://georgemousa.com/apex-online/"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#000000" name="theme-color"/>
+<title>استمارة اشتراك أونلاين — عرض أعضاء GYM APEX | George Mousa</title>
+<meta name="description" content="استمارة الاشتراك بالتدريب الأونلاين الشهري لأعضاء نادي GYM APEX مع الكوتش جورج موسى."/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261212">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>body::before{display:none!important} #intakeWrap{display:block!important;position:static!important;background:#000!important;padding:0!important} #intakeWrap .form-shell{margin:0 auto;max-height:none!important}</style>
+</head>
+<body style="background:#000">
+<div id="intakeWrap">
+<div class="form-shell">
+<div class="form-head">
+<div class="form-title-row">
+<div>
+<div class="eyebrow">ONLINE COACHING · GYM APEX MEMBERS</div>
+<strong id="selectedPackageTitle" style="font-size:16px">استمارة الاشتراك</strong>
+</div>
+
+</div>
+<div class="progress"><span id="formProgress"></span></div>
+<div class="admin-note" id="stepLabel">الخطوة 1 من 8</div>
+</div>
+<form class="form-body" id="intakeForm" onsubmit="return false;">
+<input name="selected_package" type="hidden"/>
+<input name="selected_price" type="hidden"/>
+<section class="form-step active" data-step="1">
+<h3>1. البيانات الأساسية</h3>
+<div class="grid grid-2">
+<div class="field"><label>الاسم الكامل *</label><input name="name" required=""/></div>
+<div class="field"><label>العمر *</label><input min="14" name="age" required="" type="number"/></div>
+<div class="field"><label>الطول (سم) *</label><input name="height" required="" type="number"/></div>
+<div class="field"><label>الوزن (كغ) *</label><input name="weight" required="" step=".1" type="number"/></div>
+</div>
+<div class="field"><label>الجنس *</label><div class="options">
+<label class="option"><input name="gender" required="" type="radio" value="ذكر"/> ذكر</label>
+<label class="option"><input name="gender" type="radio" value="أنثى"/> أنثى</label>
+</div></div>
+<div class="grid grid-2">
+<div class="field"><label>المدينة / الدولة *</label><input name="location" required=""/></div>
+<div class="field"><label>رقم واتساب *</label><input name="client_whatsapp" required="" type="tel"/></div>
+</div>
+<div class="private-partner" id="partnerFields" hidden>
+<p class="admin-note">الاشتراك الثنائي: صديقان أو صديقتان بيتمرنوا بنفس الوقت وبيتقاسموا الاشتراك.</p>
+<div class="grid grid-2">
+<div class="field"><label>اسم الشريك/ة *</label><input name="partner_name" data-duo/></div>
+<div class="field"><label>رقم واتساب الشريك/ة *</label><input name="partner_whatsapp" type="tel" data-duo/></div>
+<div class="field"><label>عمر الشريك/ة *</label><input name="partner_age" type="number" min="12" data-duo/></div>
+<div class="field"><label>هدف الشريك/ة</label><input name="partner_goal"/></div>
+</div>
+</div>
+</section>
+<section class="form-step" data-step="2">
+<h3>2. هدفك</h3>
+<div class="field"><label>الهدف الرئيسي *</label>
+<select name="goal" required="">
+<option value="">اختر...</option><option>خسارة دهون</option><option>زيادة كتلة عضلية</option>
+<option>إعادة تشكيل الجسم</option><option>تحسين اللياقة</option><option>زيادة القوة</option><option>أداء رياضي</option>
+</select>
+</div>
+<div class="field"><label>اشرح هدفك بكلماتك</label><textarea name="goal_desc" rows="3"></textarea></div>
+<div class="grid grid-2">
+<div class="field"><label>الوزن المستهدف إن وجد</label><input name="target_weight"/></div>
+<div class="field"><label>هل لديك موعد أو مناسبة؟</label><input name="deadline" placeholder="مثال: بعد 3 أشهر"/></div>
+</div>
+<div class="field"><label>أكبر مشكلة تواجهك حالياً</label><textarea name="main_problem" rows="2"></textarea></div>
+</section>
+<section class="form-step" data-step="3">
+<h3>3. التدريب</h3>
+<div class="field"><label>مستوى الخبرة *</label><div class="options">
+<label class="option"><input name="experience" required="" type="radio" value="مبتدئ"/> مبتدئ</label>
+<label class="option"><input name="experience" type="radio" value="متوسط"/> متوسط</label>
+<label class="option"><input name="experience" type="radio" value="متقدم"/> متقدم</label>
+</div></div>
+<div class="grid grid-2">
+<div class="field"><label>كم يوم تستطيع الالتزام أسبوعياً؟ *</label><select name="available_days" required=""><option value="">اختر...</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="field"><label>مدة التمرين المناسبة</label><select name="duration"><option>45 دقيقة</option><option>60 دقيقة</option><option>75 دقيقة</option><option>أكثر من 75 دقيقة</option></select></div>
+</div>
+<div class="field"><label>حدد أيام التمرين</label><div class="days" id="trainingDays"></div></div>
+<div class="field"><label>حدد أيام الراحة</label><div class="days" id="restDays"></div></div>
+<div class="grid grid-2">
+<div class="field"><label>وقت التمرين المعتاد *</label><input name="workout_time" required="" type="time"/></div>
+<div class="field"><label>مكان التدريب *</label><select name="training_place" required=""><option value="">اختر...</option><option>نادي</option><option>منزل</option><option>نادي + منزل</option></select></div>
+</div>
+<div class="field"><label>هل تعرف أداء التمارين بشكل صحيح؟</label><select name="form_knowledge"><option>نعم</option><option>إلى حد ما</option><option>لا</option></select></div>
+</section>
+<section class="form-step" data-step="4">
+<h3>4. الصحة والإصابات</h3>
+<div class="field"><label>هل لديك إصابات حالية أو سابقة؟</label><div class="options">
+<label class="option"><input name="injuries" type="radio" value="نعم"/> نعم</label>
+<label class="option"><input name="injuries" type="radio" value="لا"/> لا</label>
+</div></div>
+<div class="field"><label>تفاصيل الإصابات أو الألم</label><textarea name="injury_details" rows="3"></textarea></div>
+<div class="field"><label>هل لديك حالات صحية أو أمراض مزمنة؟</label><textarea name="health_conditions" placeholder="سكري، ضغط، قلب، تنفس، هضم، هرمونات..." rows="2"></textarea></div>
+<div class="grid grid-2">
+<div class="field"><label>أدوية تستخدمها حالياً</label><input name="medications"/></div>
+<div class="field"><label>حساسية غذائية</label><input name="allergies"/></div>
+</div>
+<div class="notice">إذا كان لديك مرض مزمن، إصابة مهمة، أو علاج طبي مستمر، لا تعتبر الخطة بديلاً عن تقييم الطبيب المختص.</div>
+</section>
+<section class="form-step" data-step="5">
+<h3>5. التغذية الحالية</h3>
+<div class="grid grid-2">
+<div class="field"><label>كم وجبة تأكل بالعادة؟</label><input min="1" name="meals_count" type="number"/></div>
+<div class="field"><label>كمية الماء اليومية تقريباً</label><input name="water" placeholder="مثال: 2 لتر"/></div>
+</div>
+<div class="field"><label>اكتب مثالاً عن أكلك المعتاد خلال يوم كامل</label><textarea name="usual_food" rows="4"></textarea></div>
+<div class="grid grid-2">
+<div class="field"><label>هل تحسب السعرات؟</label><select name="count_calories"><option>لا</option><option>نعم</option><option>أحياناً</option></select></div>
+<div class="field"><label>هل تستطيع استخدام ميزان طعام؟</label><select name="food_scale"><option>نعم</option><option>أحياناً</option><option>لا</option></select></div>
+</div>
+<div class="field"><label>أطعمة تحبها</label><input name="liked_foods"/></div>
+<div class="field"><label>أطعمة لا تحبها أو لا تستطيع تناولها</label><input name="disliked_foods"/></div>
+<div class="field"><label>مستوى الشهية</label><select name="appetite"><option>طبيعية</option><option>منخفضة</option><option>عالية</option></select></div>
+</section>
+<section class="form-step" data-step="6">
+<h3>6. العمل والنوم ونمط الحياة</h3>
+<div class="grid grid-2">
+<div class="field"><label>العمل / الدراسة</label><input name="occupation"/></div>
+<div class="field"><label>طبيعة يومك</label><select name="work_nature"><option>مكتبي / حركة قليلة</option><option>حركة خفيفة</option><option>مجهود متوسط</option><option>مجهود عالي</option></select></div>
+</div>
+<div class="field"><label>ساعات العمل أو الدراسة</label><input name="work_hours" type="hidden"/><div class="work-range"><span class="wr-l">بيبلّش الساعة:</span><select name="work_from" data-work><option value="">اختر</option></select><span class="wr-l">وبيخلص الساعة:</span><select name="work_to" data-work><option value="">اختر</option></select></div><small class="hint">إذا ما عندك دوام ثابت اتركها فاضية.</small></div>
+<div class="grid grid-2">
+<div class="field"><label>وقت النهوض المعتاد *</label><input name="wake_time" required="" type="time"/></div>
+<div class="field"><label>وقت النوم المعتاد *</label><input name="sleep_time" required="" type="time"/></div>
+</div>
+<div class="grid grid-2">
+<div class="field"><label>جودة النوم</label><select name="sleep_quality"><option>جيدة</option><option>متوسطة</option><option>سيئة</option></select></div>
+<div class="field"><label>مستوى التوتر</label><select name="stress"><option>منخفض</option><option>متوسط</option><option>عالي</option></select></div>
+</div>
+<div class="field"><label>هل يتغير روتينك كثيراً أو تسافر؟</label><textarea name="routine_changes" rows="2"></textarea></div>
+</section>
+<section class="form-step" data-step="7">
+<h3>7. المكملات والمتابعة</h3>
+<div class="field"><label>هل تستخدم مكملات حالياً؟ وما هي؟</label><textarea name="supplements" rows="2"></textarea></div>
+<div class="field"><label>هل تستطيع إرسال صور تقدم بشكل دوري؟</label><select name="progress_photos"><option>نعم</option><option>لا</option><option>أحتاج شرح الطريقة</option></select></div>
+<div class="field"><label>هل سبق واشتركت مع مدرب؟ وما سبب التوقف إن وجد؟</label><textarea name="previous_coach" rows="3"></textarea></div>
+<div class="grid grid-2">
+<div class="field"><label>متى تريد البدء؟ *</label><select name="start_time" required=""><option value="">اختر...</option><option>فوراً</option><option>خلال أسبوع</option><option>بداية الشهر القادم</option></select></div>
+<div class="field"><label>مدى جاهزيتك للالتزام *</label><select name="ready" required=""><option value="">اختر...</option><option>جاهز للبدء</option><option>أحتاج استشارة أولاً</option></select></div>
+</div>
+<div class="field"><label>أي شيء آخر تريد أن أعرفه؟</label><textarea name="extra_notes" rows="3"></textarea></div>
+</section>
+<section class="form-step" data-step="8">
+<h3>8. مراجعة وإرسال</h3>
+<div class="notice" style="margin-bottom:12px">راجع الملخص، ثم اضغط إرسال. سيتم فتح واتساب ورسالة جاهزة تحتوي اسم الباقة وكل بياناتك.</div>
+<div class="form-summary" id="formSummary"></div>
+<div class="field" style="margin-top:14px">
+<label class="option"><input name="confirm_info" required="" type="checkbox"/> أؤكد أن المعلومات المدخلة صحيحة حسب علمي.</label>
+<div class="error" id="confirmError">يجب تأكيد صحة البيانات.</div>
+</div>
+<button class="btn whatsapp full" onclick="submitToWhatsapp()">إرسال الاستمارة على واتساب</button>
+</section>
+<div class="error" id="stepError">يرجى تعبئة الحقول المطلوبة في هذه الخطوة.</div>
+<div class="form-nav">
+<button class="btn black" id="prevBtn" onclick="prevStep()" type="button">السابق</button>
+<button class="btn" id="nextBtn" onclick="nextStep()" type="button">التالي</button>
+</div>
+</form>
+</div>
+</div>
+<script src="/assets/js/timepick.js?v=20261203"></script>
+<script src="/assets/js/workhours.js?v=20261203"></script>
+<script src="/assets/js/app.js?v=20261217b" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){choosePackage("الباقة الشهرية — عرض أعضاء GYM APEX","25$ بدل 49$");document.body.style.overflow="";});</script>
+</body>
+</html>
