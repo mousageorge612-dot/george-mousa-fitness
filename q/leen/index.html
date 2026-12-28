@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>استمارة تقييم | George Mousa</title>
+<link rel="icon" href="/favicon-32x32.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffb800;--bg:#000;--card:#111;--line:#262626;--muted:#b8b8b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 120px}
+header{text-align:center;margin-bottom:20px}
+header img{height:42px}
+h1{font-size:1.5rem;margin:12px 0 4px;font-weight:900}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:.95rem;margin:0}
+.progress{position:sticky;top:0;z-index:5;background:#000;padding:8px 0}
+.bar{height:6px;background:#1a1a1a;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+section h2{margin:0 0 8px;font-size:1.1rem;color:var(--gold)}
+.q{margin:14px 0}
+.q>label,.q>.t{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.85rem;font-weight:400}
+input[type=text],input[type=tel],textarea{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;background:#000;border:1px solid #333;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.92rem}
+.opts input{accent-color:var(--gold)}
+.opts label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
+.send{position:fixed;inset:auto 0 0 0;background:linear-gradient(transparent,#000 35%);padding:24px 16px 16px}
+.send button{display:block;width:100%;max-width:720px;margin:0 auto;background:var(--gold);color:#000;border:0;border-radius:14px;padding:14px;font:900 1.05rem Cairo,sans-serif;cursor:pointer}
+.err{color:#ff6b6b;font-size:.9rem;display:none;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="/assets/images/logo.png" alt="George Mousa">
+<h1>استمارة <span>تقييم</span></h1>
+<p class="lead">أسئلة سريعة عن الوجع والحركة بتساعدني عدّل تمرينك وجهزلك روتين إطالات وتمارين بالبيت يمشي مع العلاج الفيزيائي. أغلبها كبسة وحدة، وبالآخر اضغطي إرسال وبتوصلني الأجوبة على واتساب.</p>
+</header>
+<div class="progress"><div class="bar"><i id="bar"></i></div></div>
+
+<form id="f" novalidate>
+<section>
+<h2>معلوماتك</h2>
+<div class="q"><label for="name">الاسم الكامل *</label><input type="text" id="name" data-q="الاسم" value="لين عبد المسيح"><div class="err" id="nameErr">اكتبي اسمك لو سمحتي</div></div>
+</section>
+<section>
+<h2>الوجع</h2>
+<div class="q"><span class="t">1. وين بتحسي بالوجع؟ <span class="hint">(فيكي تختاري أكتر من وحدة)</span></span><div class="opts" data-q="أماكن الوجع" data-type="check">
+<label><input type="checkbox" value="الرقبة">الرقبة</label>
+<label><input type="checkbox" value="بين الكتفين">بين الكتفين</label>
+<label><input type="checkbox" value="الكتف">الكتف</label>
+<label><input type="checkbox" value="الزند (فوق الكوع)">الزند (فوق الكوع)</label>
+<label><input type="checkbox" value="الساعد أو الرسغ">الساعد أو الرسغ</label>
+<label><input type="checkbox" value="أسفل الظهر">أسفل الظهر</label>
+<label><input type="checkbox" value="الورك أو الحوض">الورك أو الحوض</label>
+<label><input type="checkbox" value="الركبة">الركبة</label>
+</div></div>
+<div class="q"><span class="t">2. قديش وجع الرقبة من 10؟</span><div class="opts" data-q="درجة وجع الرقبة" data-type="radio">
+<label><input type="radio" name="q2" value="1-3 خفيف">1-3 خفيف</label>
+<label><input type="radio" name="q2" value="4-6 متوسط">4-6 متوسط</label>
+<label><input type="radio" name="q2" value="7-10 قوي">7-10 قوي</label>
+<label><input type="radio" name="q2" value="ما في وجع">ما في وجع</label>
+</div></div>
+<div class="q"><span class="t">3. قديش وجع الزنود من 10؟</span><div class="opts" data-q="درجة وجع الزنود" data-type="radio">
+<label><input type="radio" name="q3" value="1-3 خفيف">1-3 خفيف</label>
+<label><input type="radio" name="q3" value="4-6 متوسط">4-6 متوسط</label>
+<label><input type="radio" name="q3" value="7-10 قوي">7-10 قوي</label>
+<label><input type="radio" name="q3" value="ما في وجع">ما في وجع</label>
+</div></div>
+<div class="q"><span class="t">4. قديش وجع أسفل الظهر من 10؟</span><div class="opts" data-q="درجة وجع أسفل الظهر" data-type="radio">
+<label><input type="radio" name="q4" value="1-3 خفيف">1-3 خفيف</label>
+<label><input type="radio" name="q4" value="4-6 متوسط">4-6 متوسط</label>
+<label><input type="radio" name="q4" value="7-10 قوي">7-10 قوي</label>
+<label><input type="radio" name="q4" value="ما في وجع">ما في وجع</label>
+</div></div>
+<div class="q"><span class="t">5. إيمتى بيزيد الوجع؟ <span class="hint">(فيكي تختاري أكتر من وحدة)</span></span><div class="opts" data-q="وقت الوجع" data-type="check">
+<label><input type="checkbox" value="الصبح لما فيق">الصبح لما فيق</label>
+<label><input type="checkbox" value="بعد قعدة طويلة">بعد قعدة طويلة</label>
+<label><input type="checkbox" value="عالموبايل">عالموبايل</label>
+<label><input type="checkbox" value="بعد التمرين">بعد التمرين</label>
+<label><input type="checkbox" value="لما شيل غراض">لما شيل غراض</label>
+<label><input type="checkbox" value="بالليل">بالليل</label>
+<label><input type="checkbox" value="طول الوقت">طول الوقت</label>
+</div></div>
+<div class="q"><span class="t">6. بتحسي بتنميل أو كهربا أو تخدير بإيديكي أو أصابعك؟</span><div class="opts" data-q="تنميل بالإيدين" data-type="radio">
+<label><input type="radio" name="q6" value="أبداً">أبداً</label>
+<label><input type="radio" name="q6" value="أحياناً">أحياناً</label>
+<label><input type="radio" name="q6" value="كتير">كتير</label>
+</div></div>
+<div class="q"><span class="t">7. بتوقع الغراض من إيدك أو صعب تسكري قبضتك منيح؟</span><div class="opts" data-q="ضعف القبضة" data-type="radio">
+<label><input type="radio" name="q7" value="لا">لا</label>
+<label><input type="radio" name="q7" value="أحياناً">أحياناً</label>
+<label><input type="radio" name="q7" value="نعم">نعم</label>
+</div></div>
+<div class="q"><span class="t">8. من إيمتى بلش الوجع؟</span><div class="opts" data-q="مدة الوجع" data-type="radio">
+<label><input type="radio" name="q8" value="أقل من شهر">أقل من شهر</label>
+<label><input type="radio" name="q8" value="1 لـ 6 أشهر">1 لـ 6 أشهر</label>
+<label><input type="radio" name="q8" value="أكتر من 6 أشهر">أكتر من 6 أشهر</label>
+<label><input type="radio" name="q8" value="من سنين">من سنين</label>
+</div></div>
+</section>
+<section>
+<h2>العلاج الفيزيائي</h2>
+<div class="q"><label>9. شو قال المعالج الفيزيائي أو الدكتور عن حالتك؟ <span class="hint">(إذا عملتي صورة أشعة أو رنين اكتبي النتيجة)</span></label><textarea data-q="تشخيص المعالج"></textarea></div>
+<div class="q"><span class="t">10. قديش جلسة بالأسبوع؟</span><div class="opts" data-q="جلسات العلاج" data-type="radio">
+<label><input type="radio" name="q10" value="جلسة">جلسة</label>
+<label><input type="radio" name="q10" value="جلستين">جلستين</label>
+<label><input type="radio" name="q10" value="3 أو أكتر">3 أو أكتر</label>
+<label><input type="radio" name="q10" value="وقفت العلاج">وقفت العلاج</label>
+</div></div>
+<div class="q"><label>11. شو التمارين اللي عطاكي ياها المعالج تعمليها بالبيت؟</label><textarea data-q="تمارين المعالج"></textarea></div>
+<div class="q"><label>12. في حركات أو تمارين منعك عنها المعالج؟</label><textarea data-q="ممنوعات المعالج"></textarea></div>
+</section>
+<section>
+<h2>يومك وحركتك</h2>
+<div class="q"><span class="t">13. قديش ساعة بتقضي قاعدة بالنهار؟</span><div class="opts" data-q="ساعات القعدة" data-type="radio">
+<label><input type="radio" name="q13" value="أقل من 4">أقل من 4</label>
+<label><input type="radio" name="q13" value="4 لـ 8">4 لـ 8</label>
+<label><input type="radio" name="q13" value="أكتر من 8">أكتر من 8</label>
+</div></div>
+<div class="q"><span class="t">14. قديش ساعة عالموبايل باليوم؟</span><div class="opts" data-q="ساعات الموبايل" data-type="radio">
+<label><input type="radio" name="q14" value="أقل من 2">أقل من 2</label>
+<label><input type="radio" name="q14" value="2 لـ 5">2 لـ 5</label>
+<label><input type="radio" name="q14" value="أكتر من 5">أكتر من 5</label>
+</div></div>
+<div class="q"><span class="t">15. كيف بتنامي غالباً؟</span><div class="opts" data-q="وضعية النوم" data-type="radio">
+<label><input type="radio" name="q15" value="على ضهري">على ضهري</label>
+<label><input type="radio" name="q15" value="على جنبي">على جنبي</label>
+<label><input type="radio" name="q15" value="على بطني">على بطني</label>
+</div></div>
+<div class="q"><span class="t">16. المخدة تبعك:</span><div class="opts" data-q="المخدة" data-type="radio">
+<label><input type="radio" name="q16" value="وحدة واطية">وحدة واطية</label>
+<label><input type="radio" name="q16" value="وحدة عالية">وحدة عالية</label>
+<label><input type="radio" name="q16" value="مخدتين أو أكتر">مخدتين أو أكتر</label>
+</div></div>
+<div class="q"><span class="t">17. قديش بتمشي باليوم؟</span><div class="opts" data-q="المشي اليومي" data-type="radio">
+<label><input type="radio" name="q17" value="أقل من 15 دقيقة">أقل من 15 دقيقة</label>
+<label><input type="radio" name="q17" value="15 لـ 30 دقيقة">15 لـ 30 دقيقة</label>
+<label><input type="radio" name="q17" value="أكتر من نص ساعة">أكتر من نص ساعة</label>
+</div></div>
+</section>
+<section>
+<h2>التمارين</h2>
+<div class="q"><span class="t">18. شو التمارين اللي بتوجعك بالنادي؟ <span class="hint">(فيكي تختاري أكتر من وحدة)</span></span><div class="opts" data-q="تمارين بتوجع" data-type="check">
+<label><input type="checkbox" value="الكرانش">الكرانش</label>
+<label><input type="checkbox" value="الرفرفة الجانبية">الرفرفة الجانبية</label>
+<label><input type="checkbox" value="جهاز الصدر العلوي (همر)">جهاز الصدر العلوي (همر)</label>
+<label><input type="checkbox" value="سحب عالي">سحب عالي</label>
+<label><input type="checkbox" value="التجديف">التجديف</label>
+<label><input type="checkbox" value="السكوات">السكوات</label>
+<label><input type="checkbox" value="الليغ بريس">الليغ بريس</label>
+<label><input type="checkbox" value="الهيب تراست">الهيب تراست</label>
+</div></div>
+<div class="q"><label>19. في تمارين تانية بتوجعك؟ وين بالضبط بيجي الوجع؟ <span class="hint">(اختياري)</span></label><textarea data-q="تمارين تانية بتوجع"></textarea></div>
+</section>
+<section>
+<h2>اختبارات بسيطة بالبيت</h2>
+<p class="hint">اعمليهن بهدوء، وإذا وجعك شي وقفي.</p>
+<div class="q"><span class="t">20. واقفة ورجليكي مفرودين، انحني لقدام: لوين بتوصل إيديكي؟</span><div class="opts" data-q="لمس أصابع القدم" data-type="radio">
+<label><input type="radio" name="q20" value="للركبة">للركبة</label>
+<label><input type="radio" name="q20" value="لنص الساق">لنص الساق</label>
+<label><input type="radio" name="q20" value="للأصابع">للأصابع</label>
+<label><input type="radio" name="q20" value="للأرض">للأرض</label>
+</div></div>
+<div class="q"><span class="t">21. لزقي ضهرك وراسك عالحيط، وارفعي إيديكي لفوق: بيوصلوا للحيط وراسك لازق؟</span><div class="opts" data-q="اختبار الحيط" data-type="radio">
+<label><input type="radio" name="q21" value="نعم بسهولة">نعم بسهولة</label>
+<label><input type="radio" name="q21" value="بيوصلوا بصعوبة">بيوصلوا بصعوبة</label>
+<label><input type="radio" name="q21" value="ما بيوصلوا">ما بيوصلوا</label>
+</div></div>
+<div class="q"><span class="t">22. قديش بتقدري تثبتي بلانك على الكوعين؟</span><div class="opts" data-q="بلانك" data-type="radio">
+<label><input type="radio" name="q22" value="أقل من 15 ثانية">أقل من 15 ثانية</label>
+<label><input type="radio" name="q22" value="15 لـ 30 ثانية">15 لـ 30 ثانية</label>
+<label><input type="radio" name="q22" value="أكتر من 30 ثانية">أكتر من 30 ثانية</label>
+<label><input type="radio" name="q22" value="ما بقدر من الوجع">ما بقدر من الوجع</label>
+</div></div>
+<div class="q"><span class="t">23. فيكي تلفي راسك يمين وشمال لحد ما يصير دقنك فوق كتفك؟</span><div class="opts" data-q="لف الراس" data-type="radio">
+<label><input type="radio" name="q23" value="نعم الجهتين">نعم الجهتين</label>
+<label><input type="radio" name="q23" value="جهة وحدة صعبة">جهة وحدة صعبة</label>
+<label><input type="radio" name="q23" value="الجهتين صعبين">الجهتين صعبين</label>
+</div></div>
+<div class="q"><label>ملاحظات إضافية <span class="hint">(اختياري)</span></label><textarea data-q="ملاحظات"></textarea></div>
+</section>
+<p class="note">📸 بعد ما تبعتي الأجوبة، ابعتيلي على واتساب 3 صور واقفة بشكل طبيعي: من قدام، من الجنب، ومن ورا.</p>
+<p class="note">معلوماتك بتوصل لجورج بس. هالاستمارة ما بتغني عن الطبيب والمعالج.</p>
+</form>
+</div>
+<div class="send"><button type="button" id="sendBtn">إرسال الأجوبة على واتساب ✓</button></div>
+
+<script>
+(function(){
+  var WA = "963987461750";
+  var form = document.getElementById("f");
+  var bar = document.getElementById("bar");
+  var KEY = "gm-q-leen-v1";
+  var blocks = [].slice.call(form.querySelectorAll("[data-q]"));
+
+  function valueOf(el){
+    var t = el.getAttribute("data-type");
+    if (t === "radio"){ var r = el.querySelector("input:checked"); return r ? r.value : ""; }
+    if (t === "check"){ return [].slice.call(el.querySelectorAll("input:checked")).map(function(i){return i.value;}).join("، "); }
+    return el.value.trim();
+  }
+  function progress(){
+    var done = blocks.filter(function(b){ return valueOf(b); }).length;
+    bar.style.width = Math.round(done / blocks.length * 100) + "%";
+  }
+  function save(){
+    try {
+      var data = {};
+      blocks.forEach(function(b, i){
+        var t = b.getAttribute("data-type");
+        data[i] = t ? [].slice.call(b.querySelectorAll("input")).map(function(x){return x.checked;}) : b.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!data) return;
+      blocks.forEach(function(b, i){
+        if (!(i in data)) return;
+        var t = b.getAttribute("data-type");
+        if (t){ var ins = b.querySelectorAll("input"); data[i].forEach(function(c, j){ if (ins[j]) ins[j].checked = c; }); }
+        else b.value = data[i];
+      });
+    } catch(e){}
+  }
+  load(); progress();
+  form.addEventListener("input", function(){ progress(); save(); });
+  form.addEventListener("change", function(){ progress(); save(); });
+
+  document.getElementById("sendBtn").addEventListener("click", function(){
+    var name = document.getElementById("name");
+    var err = document.getElementById("nameErr");
+    if (!name.value.trim()){ err.style.display = "block"; name.focus(); return; }
+    err.style.display = "none";
+    var lines = ["📝 أجوبة استمارة التقييم — لين", ""];
+    blocks.forEach(function(b){
+      var v = valueOf(b);
+      lines.push("▪️ " + b.getAttribute("data-q") + ": " + (v || "—"));
+    });
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
